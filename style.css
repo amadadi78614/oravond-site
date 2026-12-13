@@ -501,3 +501,5 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .bp-vis .demo{display:grid!important;grid-template-columns:1fr;padding:0;animation:dIn .6s}
 .bp-vis .demo .ticks{display:none}
 @media(max-width:760px){.bp{grid-template-columns:1fr}.bp-vis{order:-1}.pl-tiles{grid-template-columns:1fr 1fr}.pl-tile{min-height:104px;padding:14px}.pl-tile small{display:none}.pl-tile:last-child{grid-column:1/-1;min-height:auto;grid-template-columns:auto 1fr;align-items:center}.pl-prog i{width:24px}.bp-bar span{font-size:0}}
+@media(max-width:860px){.jb-track{scroll-padding-inline:clamp(18px,4vw,48px)}.jb-slide{flex-basis:88%}}
+@media(max-width:760px){.scene-cap{display:none}}
