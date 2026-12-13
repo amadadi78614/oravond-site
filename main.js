@@ -8,10 +8,16 @@
   document.getElementById('yr').textContent = '© ' + new Date().getFullYear() + ' Oravond';
 
   /* ---------- split text ---------- */
+  /* screen readers get the plain heading text; animated letters are hidden from them */
+  document.querySelectorAll('h1, h2').forEach(hd => {
+    if (!hd.querySelector('.split')) return;
+    const full = [...hd.querySelectorAll('.split')].map(s => s.textContent.trim()).join(' ');
+    hd.querySelectorAll('.line').forEach(l => l.setAttribute('aria-hidden', 'true'));
+    hd.insertAdjacentHTML('afterbegin', `<span class="sr-only">${full}</span>`);
+  });
   document.querySelectorAll('.split').forEach(el => {
     const t = el.textContent;
-    el.setAttribute('aria-label', t);
-    el.innerHTML = t.split(' ').map(w => `<span class="wd" aria-hidden="true">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join('<span class="ch" aria-hidden="true">&nbsp;</span>');
+    el.innerHTML = t.split(' ').map(w => `<span class="wd">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join('<span class="ch">&nbsp;</span>');
   });
   document.querySelectorAll('.word').forEach(el => { el.innerHTML = [...el.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
   document.querySelectorAll('.scrub-words').forEach(el => {
@@ -23,7 +29,7 @@
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: false });
   const N = mobile ? 9000 : 22000;
   const Z = { v: 0 };
-  const S = { morph: 0, target: 0, dim: 1, dimT: 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
+  const S = { morph: 0, target: 0, dim: mobile ? .75 : 1, dimT: mobile ? .75 : 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
 
   function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
   const R = rnd(7);
@@ -153,7 +159,7 @@
     if (gl) {
       const max = document.documentElement.scrollHeight - innerHeight;
       gl.uniform1f(uni.uMorph, S.morph); gl.uniform1f(uni.uTime, T); gl.uniform1f(uni.uScroll, max > 0 ? scrollY / max : 0);
-      gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, (mobile ? 0 : S.ox) * (1 - Z.v), (mobile ? .32 : S.oy) * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
+      gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, (mobile ? 0 : S.ox) * (1 - Z.v), (mobile ? .05 : S.oy) * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
     }
     requestAnimationFrame(frame);
@@ -193,7 +199,7 @@
     const s = +sec.dataset.shape;
     ScrollTrigger.create({
       trigger: sec, start: 'top 55%', end: 'bottom 45%',
-      onToggle: self => { if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .85 : L[2]; }
+      onToggle: self => { if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .75 : L[2]; }
     });
   });
 
@@ -256,6 +262,13 @@
     });
     document.querySelector('.orb').addEventListener('pointerenter', () => { S.burst = 1.2; });
   }
+
+  /* mobile menu */
+  const mb = document.querySelector('.menu-btn'), mn = document.getElementById('m-nav');
+  const setMenu = open => { mn.hidden = !open; mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; open ? lenis && lenis.stop() : lenis && lenis.start(); };
+  mb.addEventListener('click', () => setMenu(mn.hidden));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false), { capture: true }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { setMenu(false); mb.focus(); } });
 
   /* enquiry brief pre-fills WhatsApp */
   const wa = document.getElementById('waBtn');
