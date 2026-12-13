@@ -36,7 +36,8 @@
   const g = () => (R() + R() + R() - 1.5) / 1.5; // soft gaussian-ish
 
   function shapes() {
-    const A = [0, 1, 2, 3, 4].map(() => new Float32Array(N * 3));
+    const A = [0, 1, 2, 3, 4, 5].map(() => new Float32Array(N * 3));
+    const fl = new Float32Array(N);
     const rr = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       rr[i] = R();
@@ -86,31 +87,64 @@
         const arm = Math.floor(R() * 3), r = Math.pow(R(), .6) * 1.8, a = arm * 2.094 + r * 2.4 + g() * .35;
         A[4][k] = Math.cos(a) * r; A[4][k + 1] = g() * .07 * (2 - r); A[4][k + 2] = Math.sin(a) * r;
       }
+      // 5: robot "Ora" (flag 1 = waving arm, 2 = glowing parts)
+      {
+        const q = R(); let x, y, z, f = 0;
+        const box = (cx, cy, cz, w, h, d) => { // point on box surface
+          const face = Math.floor(R() * 6), u = R() - .5, v = R() - .5;
+          const P = [[u * w, v * h, d / 2], [u * w, v * h, -d / 2], [w / 2, u * h, v * d], [-w / 2, u * h, v * d], [u * w, h / 2, v * d], [u * w, -h / 2, v * d]][face];
+          return [cx + P[0], cy + P[1], cz + P[2], face];
+        };
+        if (q < .38) { // head with dark visor
+          let b; do { b = box(0, .55, 0, 1.15, .82, .72); } while (b[3] === 0 && Math.abs(b[0]) < .45 && b[1] > .36 && b[1] < .74 && R() < .93);
+          [x, y, z] = b;
+        } else if (q < .48) { // eyes
+          const s = R() < .5 ? -1 : 1, a = R() * 6.283, r = .095 * Math.sqrt(R());
+          x = s * .2 + Math.cos(a) * r; y = .57 + Math.sin(a) * r * 1.3; z = .37; f = 2;
+        } else if (q < .52) { // antenna stalk
+          x = g() * .012; y = .96 + R() * .26; z = 0;
+        } else if (q < .56) { // antenna ball
+          const u = R() * 6.283, v = Math.acos(2 * R() - 1), r = .085;
+          x = r * Math.sin(v) * Math.cos(u); y = 1.3 + r * Math.cos(v); z = r * Math.sin(v) * Math.sin(u); f = 2;
+        } else if (q < .78) { // body + chest light
+          if (R() < .12) { const a = R() * 6.283, r = .07 * Math.sqrt(R()); x = Math.cos(a) * r; y = -.2 + Math.sin(a) * r; z = .27; f = 2; }
+          else { [x, y, z] = box(0, -.3, 0, .82, .7, .52); }
+        } else if (q < .89) { // left arm hanging
+          const t = R(); x = -.58 + g() * .05; y = .0 - t * .55; z = g() * .05;
+        } else { // right arm raised (waves)
+          const t = R(); x = .55 + t * .5 + g() * .05; y = .02 + t * .34; z = g() * .05; f = 1;
+        }
+        A[5][k] = x; A[5][k + 1] = y - .05; A[5][k + 2] = z; fl[i] = f;
+      }
     }
-    return { A, rr };
+    return { A, rr, fl };
   }
 
   let prog = null, uni = {};
   if (gl) {
     const vs = `#version 300 es
-    in vec3 a0; in vec3 a1; in vec3 a2; in vec3 a3; in vec3 a4; in float aR;
+    in vec3 a0; in vec3 a1; in vec3 a2; in vec3 a3; in vec3 a4; in vec3 a5; in float aR; in float aF;
     uniform float uMorph, uTime, uScroll, uAspect, uPR, uDim, uBurst, uZoom;
     uniform vec2 uOff, uMouse;
     out float vA; out float vHot;
-    vec3 pick(float k){ return k<.5?a0:k<1.5?a1:k<2.5?a2:k<3.5?a3:a4; }
+    vec3 wave(vec3 q){ vec2 pv = vec2(.5, -.03); float an = sin(uTime*4.)*.45; vec2 r = q.xy - pv; return vec3(pv + mat2(cos(an), sin(an), -sin(an), cos(an)) * r, q.z); }
+    vec3 pick(float k){ return k<.5?a0:k<1.5?a1:k<2.5?a2:k<3.5?a3:k<4.5?a4:(aF>.5&&aF<1.5?wave(a5):a5); }
     mat3 ry(float a){ float c=cos(a),s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
     mat3 rx(float a){ float c=cos(a),s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
     void main(){
       float i = floor(uMorph), f = fract(uMorph);
       float st = smoothstep(0., 1., clamp((f - aR*.35) / .65, 0., 1.));
-      vec3 p = mix(pick(i), pick(min(i+1., 4.)), st);
+      vec3 p = mix(pick(i), pick(min(i+1., 5.)), st);
+      float w5 = (i > 4.5 ? 1. - st : 0.) + (i + 1. > 4.5 && i < 4.5 ? st : 0.);
       float wob = sin(st*3.14159);               // particles scatter mid-transition
       p += wob * .55 * normalize(vec3(sin(aR*91.), cos(aR*57.), sin(aR*23.)+.01)) * aR;
       float t = uTime;
       p += .025 * vec3(sin(t*.9 + aR*40.), cos(t*.7 + aR*33.), sin(t*.8 + aR*27.));
       p += uBurst * normalize(p + .001) * (.4 + aR);
       float keep = 1. - uZoom;
-      p = ry((t*.08 + uScroll*3.6 + uMouse.x*.35) * keep) * rx((.25 + uMouse.y*.25 + sin(uScroll*6.28)*.15) * keep) * p;
+      float face = 1. - w5;
+      p *= 1. + w5 * .15;
+      p = ry(((t*.08 + uScroll*3.6) * face + uMouse.x*.45) * keep) * rx(((.25 + sin(uScroll*6.28)*.15) * face + uMouse.y*.25) * keep) * p;
       float z = p.z - 4.2 + uZoom*4.9;
       if (-z < .12) { gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; vA = 0.; vHot = 0.; return; }
       vec4 c = vec4(p.x * 2.1 / uAspect, p.y * 2.1, 0., -z);
@@ -120,7 +154,8 @@
       gl_Position = vec4(ndc * c.w, 0., c.w);
       gl_PointSize = min(uPR * (1.2 + 2.2*aR) * (4.2 / -z) * 1.35, uPR * 9.);
       vA = uDim * (.35 + .65*aR) * clamp(1.6 - (-z-3.)*.5, .25, 1.);
-      vHot = step(.86, aR) + wob*.6;
+      vHot = step(.86, aR) * (1. - w5) + wob*.6 + (aF > 1.5 ? w5 * 1.2 : 0.);
+      if (aF > 1.5) { vA = max(vA, w5 * uDim); gl_PointSize *= 1. + w5 * .4; }
     }`;
     const fs = `#version 300 es
     precision mediump float;
@@ -133,12 +168,66 @@
     }`;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
     prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
-    const { A, rr } = shapes();
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); S.vao = vao;
+    const { A, rr, fl } = shapes();
     A.forEach((arr, j) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'a' + j); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); });
     { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, rr, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'aR'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, gl.FLOAT, false, 0, 0); }
+    { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, fl, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'aF'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, gl.FLOAT, false, 0, 0); }
     ['uMorph', 'uTime', 'uScroll', 'uAspect', 'uPR', 'uDim', 'uBurst', 'uZoom', 'uOff', 'uMouse'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.clearColor(0, 0, 0, 0);
   } else canvas.style.display = 'none';
+
+
+  /* ---------- project pictures drawn in particles ---------- */
+  const IMG = { prog: null, u: {}, tex: [], cur: 0, reveal: 0, revealT: 0, swap: 0, next: -1, count: 0 };
+  if (gl) {
+    const GW = mobile ? 120 : 210, GH = Math.round(GW * .6);
+    IMG.count = GW * GH;
+    const uv = new Float32Array(IMG.count * 2), rn = new Float32Array(IMG.count);
+    for (let y = 0, n = 0; y < GH; y++) for (let x = 0; x < GW; x++, n++) { uv[n * 2] = (x + .5) / GW; uv[n * 2 + 1] = (y + .5) / GH; rn[n] = R(); }
+    const vs2 = `#version 300 es
+    in vec2 aUV; in float aR;
+    uniform sampler2D uTex; uniform float uReveal, uTime, uAspect, uPR; uniform vec2 uOff, uMouse;
+    out vec3 vC; out float vA;
+    void main(){
+      vec3 col = texture(uTex, vec2(aUV.x, 1. - aUV.y)).rgb;
+      float lum = dot(col, vec3(.3,.59,.11));
+      float on = smoothstep(aR * .7, aR * .7 + .3, uReveal);
+      vec3 plane = vec3((aUV.x - .5) * 2.3, (aUV.y - .5) * 1.38, lum * .18);
+      vec3 sc = vec3(sin(aR*91.)*2.4, cos(aR*57.)*1.6, sin(aR*23.)*1.5);
+      vec3 p = mix(sc, plane, on);
+      p += .01 * vec3(sin(uTime*1.3 + aR*40.), cos(uTime + aR*33.), 0.);
+      float ay = -.28 + uMouse.x * .12, ax = .08 - uMouse.y * .08;
+      p = vec3(p.x*cos(ay) + p.z*sin(ay), p.y, -p.x*sin(ay) + p.z*cos(ay));
+      p = vec3(p.x, p.y*cos(ax) - p.z*sin(ax), p.y*sin(ax) + p.z*cos(ax));
+      float z = p.z - 4.2;
+      vec4 c = vec4(p.x * 2.1 / uAspect, p.y * 2.1, 0., -z);
+      gl_Position = vec4((c.xy / c.w + uOff) * c.w, 0., c.w);
+      gl_PointSize = uPR * ${mobile ? '2.4' : '2.1'};
+      vC = col; vA = on * (.35 + .65 * smoothstep(.02, .25, lum + .1));
+    }`;
+    const fs2 = `#version 300 es
+    precision mediump float; in vec3 vC; in float vA; out vec4 o;
+    void main(){ float d = length(gl_PointCoord - .5); o = vec4(vC, smoothstep(.5, .15, d) * vA); }`;
+    const sh2 = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
+    const p2 = gl.createProgram(); gl.attachShader(p2, sh2(gl.VERTEX_SHADER, vs2)); gl.attachShader(p2, sh2(gl.FRAGMENT_SHADER, fs2)); gl.linkProgram(p2);
+    IMG.prog = p2; IMG.vao = gl.createVertexArray(); gl.bindVertexArray(IMG.vao);
+    [['aUV', uv, 2], ['aR', rn, 1]].forEach(([nm, arr, sz]) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); const l = gl.getAttribLocation(p2, nm); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, 0, 0); });
+    gl.bindVertexArray(S.vao);
+    ['uTex', 'uReveal', 'uTime', 'uAspect', 'uPR', 'uOff', 'uMouse'].forEach(n => IMG.u[n] = gl.getUniformLocation(p2, n));
+    const mkTex = src => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 20, 22, 255])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const up = el => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el); };
+      if (typeof src === 'string') { const im = new Image(); im.onload = () => up(im); im.src = src; } else up(src);
+      return t; };
+    const phoneArt = (kind) => { const cv = document.createElement('canvas'); cv.width = 640; cv.height = 384; const x = cv.getContext('2d');
+      const bg = x.createRadialGradient(320, 230, 20, 320, 230, 380); bg.addColorStop(0, kind === 'sawt' ? '#3a2214' : '#1c3a26'); bg.addColorStop(1, '#0d0d0e'); x.fillStyle = bg; x.fillRect(0, 0, 640, 384);
+      x.save(); x.translate(320, 200); x.rotate(-.08); x.fillStyle = kind === 'sawt' ? '#140f0b' : '#f5f1e6'; x.strokeStyle = '#2b2b30'; x.lineWidth = 10; x.beginPath(); x.roundRect(-85, -170, 170, 340, 26); x.fill(); x.stroke();
+      if (kind === 'sawt') { x.fillStyle = '#ff5b1f'; x.font = 'bold 54px serif'; x.textAlign = 'center'; x.fillText('صوت', 0, -70); for (let b = 0; b < 13; b++) { const hh = 14 + Math.abs(Math.sin(b * 1.7)) * 46; x.fillRect(-60 + b * 9.5, -10 - hh / 2, 5, hh); } x.fillStyle = '#5a4a3e'; x.fillRect(-55, 50, 110, 8); x.fillRect(-55, 68, 80, 8); x.fillStyle = '#ff5b1f'; x.beginPath(); x.arc(0, 125, 22, 0, 6.3); x.fill(); }
+      else { const gr = x.createLinearGradient(-70, -140, 70, -40); gr.addColorStop(0, '#e9a23b'); gr.addColorStop(1, '#c9653a'); x.fillStyle = gr; x.beginPath(); x.roundRect(-70, -145, 140, 100, 14); x.fill(); x.fillStyle = '#5aa36b'; x.beginPath(); x.arc(30, -95, 22, 0, 6.3); x.fill(); x.fillStyle = '#1d3a26'; x.font = 'bold 17px Inter, sans-serif'; x.fillText('Trending today', -68, -15); for (let r = 0; r < 4; r++) { x.fillStyle = '#5aa36b'; x.fillRect(-68, 5 + r * 34, 22, 22); x.fillStyle = '#c9c1ad'; x.fillRect(-38, 12 + r * 34, 90 - r * 12, 8); } }
+      x.restore(); return cv; };
+    IMG.tex = [mkTex('lowveld.jpg'), mkTex('packery.jpg'), mkTex('vis.jpg'), mkTex(phoneArt('sawt')), mkTex(phoneArt('delights'))];
+  }
+  function showProject(n) { if (!IMG.prog || n === IMG.cur) return; IMG.next = n; IMG.revealT = 0; }
 
   function resize() {
     const pr = Math.min(devicePixelRatio || 1, 2);
@@ -160,7 +249,20 @@
       const max = document.documentElement.scrollHeight - innerHeight;
       gl.uniform1f(uni.uMorph, S.morph); gl.uniform1f(uni.uTime, T); gl.uniform1f(uni.uScroll, max > 0 ? scrollY / max : 0);
       gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, (mobile ? 0 : S.ox) * (1 - Z.v), (mobile ? .05 : S.oy) * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
-      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(S.vao); gl.drawArrays(gl.POINTS, 0, N);
+      if (IMG.prog) {
+        if (IMG.next >= 0 && IMG.reveal < .03) { IMG.cur = IMG.next; IMG.next = -1; IMG.revealT = S.work ? 1 : 0; }
+        if (IMG.next < 0) IMG.revealT = S.work ? 1 : 0;
+        IMG.reveal += (IMG.revealT - IMG.reveal) * (1 - Math.pow(.04, dt));
+        if (IMG.reveal > .01) {
+          gl.useProgram(IMG.prog); gl.bindVertexArray(IMG.vao); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, IMG.tex[IMG.cur]);
+          gl.uniform1i(IMG.u.uTex, 0); gl.uniform1f(IMG.u.uReveal, IMG.reveal); gl.uniform1f(IMG.u.uTime, T); gl.uniform1f(IMG.u.uAspect, innerWidth / innerHeight); gl.uniform1f(IMG.u.uPR, Math.min(devicePixelRatio || 1, 2));
+          gl.uniform2f(IMG.u.uOff, mobile ? 0 : .42, mobile ? .3 : -.02); gl.uniform2f(IMG.u.uMouse, S.mx, S.my);
+          gl.drawArrays(gl.POINTS, 0, IMG.count);
+          gl.useProgram(prog); gl.bindVertexArray(S.vao); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        }
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -187,7 +289,8 @@
       .to('.mark .dot', { attr: { r: 11 }, ease: 'back.out(3)', duration: .07 }, .62)
       .to('.word .ch', { opacity: 1, y: 0, stagger: .015, ease: 'power3.out', duration: .08 }, .58)
       .fromTo('.sig-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .08 }, .88)
-      .to({}, { duration: .12 });
+      .to({}, { duration: .1 })
+      .to(Z, { v: 0, ease: 'none', duration: .02 });
   }
 
   /* caption names what the particles show */
@@ -199,7 +302,7 @@
     const s = +sec.dataset.shape;
     ScrollTrigger.create({
       trigger: sec, start: 'top 55%', end: 'bottom 45%',
-      onToggle: self => { if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .75 : L[2]; }
+      onToggle: self => { if (sec.id === 'work') S.work = self.isActive; if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .75 : L[2]; }
     });
   });
 
@@ -242,17 +345,16 @@
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
   }
 
-  /* project index: floating preview follows the pointer */
-  if (finePointer) {
-    const peek = document.querySelector('.peek'), pimg = peek.querySelector('img');
-    let px = 0, py = 0, qx = 0, qy = 0;
-    gsap.ticker.add(() => { qx += (px - qx) * .15; qy += (py - qy) * .15; peek.style.left = (qx + 28) + 'px'; peek.style.top = (qy - 90) + 'px'; });
-    document.querySelectorAll('.plist [data-img]').forEach(el => {
-      el.addEventListener('pointerenter', () => { const k = el.dataset.img; peek.dataset.k = k.includes('.') ? '' : k; if (k.includes('.')) pimg.src = k; peek.classList.add('on'); });
-      el.addEventListener('pointerleave', () => peek.classList.remove('on'));
-      el.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; });
-    });
-  }
+  /* project index: hovering a row redraws the particle picture; otherwise it cycles */
+  const rows = [...document.querySelectorAll('.plist li')];
+  let hovering = false, auto = 0;
+  rows.forEach((li, n) => {
+    li.addEventListener('pointerenter', () => { hovering = true; showProject(n); rows.forEach(r => r.classList.toggle('on', r === li)); });
+    li.addEventListener('pointerleave', () => { hovering = false; });
+    li.addEventListener('focusin', () => { showProject(n); rows.forEach(r => r.classList.toggle('on', r === li)); });
+  });
+  rows[0] && rows[0].classList.add('on');
+  setInterval(() => { if (!S.work || hovering) return; auto = (IMG.cur + 1) % rows.length; showProject(auto); rows.forEach((r, i) => r.classList.toggle('on', i === auto)); }, 3800);
 
   /* cursor + magnetic */
   if (finePointer && !reduce) {

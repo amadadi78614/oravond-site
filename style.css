@@ -275,3 +275,12 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .cta-side a{display:inline-flex;align-items:center;min-height:44px}
 .prod-note a{display:inline-flex;align-items:center;min-height:44px}
 .brand{min-height:44px}
+
+/* work list sits left, particle picture on the right */
+@media(min-width:861px){.plist{max-width:56%}}
+.plist li.on .pt{color:var(--a)}
+.plist li{transition:opacity .3s}
+@media(min-width:861px){.plist:hover li:not(:hover){opacity:.45}}
+@media(min-width:761px) and (hover:hover){.plist img{display:none!important}}
+.work{min-height:100vh}
+@media(min-width:861px){.svc{max-width:62%}}
