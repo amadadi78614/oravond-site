@@ -27,7 +27,7 @@
   /* ---------- particles (WebGL2) ---------- */
   const canvas = document.getElementById('gl');
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: false });
-  const N = mobile ? 9000 : 22000;
+  const N = mobile ? 6000 : 22000;
   const Z = { v: 0 };
   const S = { sc: mobile ? .8 : 1, scT: mobile ? .8 : 1, morph: 0, target: 0, dim: mobile ? .75 : 1, dimT: mobile ? .75 : 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
 
@@ -250,7 +250,7 @@
       gl.uniform1f(uni.uMorph, S.morph); gl.uniform1f(uni.uTime, T); gl.uniform1f(uni.uScroll, max > 0 ? scrollY / max : 0);
       gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uScale, mobile ? S.sc + (1 - S.sc) * Z.v : 1); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, S.ox * (1 - Z.v), S.oy * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(S.vao); gl.drawArrays(gl.POINTS, 0, N);
-      if (IMG.prog && !mobile) {
+      if (false && IMG.prog) {
         if (IMG.next >= 0 && IMG.reveal < .03) { IMG.cur = IMG.next; IMG.next = -1; IMG.revealT = S.work ? 1 : 0; }
         if (IMG.next < 0) IMG.revealT = S.work ? 1 : 0;
         IMG.reveal += (IMG.revealT - IMG.reveal) * (1 - Math.pow(.04, dt));
@@ -332,7 +332,7 @@
     document.querySelectorAll('main section:not(.hero) .line').forEach(line => {
       gsap.from(line.querySelectorAll('.ch'), { yPercent: 115, rotate: 6, duration: 1, stagger: .022, ease: 'expo.out', scrollTrigger: { trigger: line, start: 'top 88%' } });
     });
-    gsap.utils.toArray('.tag, .beta, .svc li, .plist li, .prod-lead, .step, .prod-grid .pill, .prod-note, .brief, .cta-row').forEach(el => {
+    gsap.utils.toArray('.tag, .beta, .svc li, .prod-lead, .step, .prod-grid .pill, .prod-note, .brief, .cta-row').forEach(el => {
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
     /* manifesto words light up */
@@ -345,16 +345,33 @@
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
   }
 
-  /* project index: hovering a row redraws the particle picture; otherwise it cycles */
-  const rows = [...document.querySelectorAll('.plist li')];
-  let hovering = false, auto = 0;
-  rows.forEach((li, n) => {
-    li.addEventListener('pointerenter', () => { hovering = true; showProject(n); rows.forEach(r => r.classList.toggle('on', r === li)); });
-    li.addEventListener('pointerleave', () => { hovering = false; });
-    li.addEventListener('focusin', () => { showProject(n); rows.forEach(r => r.classList.toggle('on', r === li)); });
-  });
-  rows[0] && rows[0].classList.add('on');
-  setInterval(() => { if (!S.work || hovering) return; auto = (IMG.cur + 1) % rows.length; showProject(auto); rows.forEach((r, i) => r.classList.toggle('on', i === auto)); }, 3800);
+  /* jumbotron: one project per "channel", scroll changes channel */
+  const slides = [...document.querySelectorAll('.jb-slide')], dots = [...document.querySelectorAll('.jb-dots i')];
+  let cur = -1;
+  function setSlide(n) {
+    if (n === cur) return; cur = n;
+    slides.forEach((s, i) => s.classList.toggle('on', i === n));
+    dots.forEach((d, i) => d.classList.toggle('on', i === n));
+    const scr = slides[n] && slides[n].querySelector('.jb-screen');
+    if (scr) { scr.classList.remove('switching'); void scr.offsetWidth; scr.classList.add('switching'); setTimeout(() => scr.classList.remove('switching'), 520); }
+    S.burst = .5;
+  }
+  if (!mobile && !reduce) {
+    ScrollTrigger.create({
+      trigger: '.work', pin: '.jb-pin', start: 'top top', end: () => '+=' + innerHeight * 3.6, refreshPriority: 1,
+      onUpdate: self => setSlide(Math.min(slides.length - 1, Math.floor(self.progress * slides.length * .999)))
+    });
+    setSlide(0);
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
+    document.querySelectorAll('.jb-stage').forEach(st => {
+      st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); st.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      st.addEventListener('pointerleave', () => { st.style.setProperty('--mx', 0); st.style.setProperty('--my', 0); });
+    });
+  } else {
+    const tr = document.querySelector('.jb-track');
+    slides.forEach(s => s.classList.add('on'));
+    tr.addEventListener('scroll', () => { const n = Math.round(tr.scrollLeft / (slides[0].offsetWidth + 16)); dots.forEach((d, i) => d.classList.toggle('on', i === n)); }, { passive: true });
+  }
 
   /* cursor + magnetic */
   if (finePointer && !reduce) {
@@ -383,6 +400,60 @@
     document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === ch));
     wa.href = 'https://wa.me/27835078601?text=' + encodeURIComponent(`Hi Oravond, I'd like to talk about ${ch.dataset.need}. Here's a bit about the project:`);
   }));
+
+
+  /* ---------- Ora, the chat helper ---------- */
+  (() => {
+    const root = document.getElementById('ora'); if (!root) return;
+    const btn = root.querySelector('.ora-btn'), panel = root.querySelector('.ora-panel'), log = root.querySelector('.ora-log'),
+      chips = root.querySelector('.ora-chips'), form = root.querySelector('.ora-form'), input = form.querySelector('input');
+    const WA = t => 'https://wa.me/27835078601?text=' + encodeURIComponent(t);
+    const A = {
+      build: ["We design and build websites, web apps, Android and mobile apps, bespoke business software and automation with AI.", ['Pricing', 'Timelines', 'See our work']],
+      price: ["Every project gets a fixed quote after a free 20-minute call, so you know the cost before we start. No hourly surprises.", ['Book the free call', 'Timelines']],
+      time: ["Simple websites usually take 1 to 3 weeks. Web apps and mobile apps take longer, depending on features. We agree the timeline upfront.", ['Book the free call', 'Pricing']],
+      capture: ["Oravond Capture turns batches of invoices and receipts into clean data for Excel or your ERP. Files are deleted after processing. It's in beta, and early users are welcome.", ['Join the beta', 'What else do you build?']],
+      work: ["Have a look at Lowveld Padel, S Packery Inc. and Valencia Islamic School, all live. Scroll to Shipped & Live, or I can take you there.", ['Take me there', 'Book the free call']],
+      human: ["Sure. Tap below and you'll be chatting with Mohamed on WhatsApp.", []]
+    };
+    const KEY = [[/price|cost|how much|quote|rand|budget|fee/i, 'price'], [/time|long|weeks|when|deadline/i, 'time'], [/capture|invoice|receipt|extract|beta/i, 'capture'], [/work|portfolio|example|client|built/i, 'work'], [/what (do|can) you (build|make|do)|your services|what services/i, 'build'], [/human|person|call|talk|whatsapp|contact|mohamed/i, 'human']];
+    let greeted = false;
+    const add = (txt, who) => { const m = document.createElement('div'); m.className = 'ora-msg ' + who; m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; };
+    const addLink = (label, href) => { const a = document.createElement('a'); a.className = 'ora-msg bot link'; a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label + ' ↗'; log.appendChild(a); log.scrollTop = log.scrollHeight; };
+    const setChips = list => { chips.innerHTML = ''; list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.addEventListener('click', () => choose(t)); chips.appendChild(b); }); };
+    const say = (txt, next) => { const t = add('…', 'bot typing'); setTimeout(() => { t.classList.remove('typing'); t.textContent = txt; next && next(); log.scrollTop = log.scrollHeight; }, 550); };
+    function answer(k, q) {
+      const [txt, next] = A[k];
+      say(txt, () => { if (k === 'human') addLink('Chat with Mohamed on WhatsApp', WA(q ? `Hi Oravond, Ora sent me. My question: ${q}` : 'Hi Oravond, Ora sent me.')); setChips(next.length ? next : ['What do you build?', 'Pricing']); });
+    }
+    function choose(t) {
+      add(t, 'me');
+      const map = { 'What do you build?': 'build', 'What else do you build?': 'build', 'Pricing': 'price', 'Timelines': 'time', 'Oravond Capture': 'capture', 'See our work': 'work', 'Talk to a human': 'human' };
+      if (t === 'Book the free call') { say("Great. I'll open WhatsApp with a message ready to send.", () => { addLink('Book the free 20-minute call', WA("Hi Oravond, I'd like to book the free 20-minute call.")); setChips(['Pricing', 'Timelines']); }); return; }
+      if (t === 'Join the beta') { say("Lovely. Tap below to request early access.", () => { addLink('Join the Capture beta', WA("Hi Oravond, I'd like early access to Oravond Capture.")); setChips(['What do you build?']); }); return; }
+      if (t === 'Take me there') { close(); const w = document.getElementById('work'); lenis ? lenis.scrollTo(w) : w.scrollIntoView(); return; }
+      answer(map[t] || 'build');
+    }
+    form.addEventListener('submit', e => {
+      e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; add(q, 'me');
+      const hit = KEY.find(([re]) => re.test(q));
+      if (hit) answer(hit[1], q);
+      else if (/website|web ?app|\bapp|android|software|system|automat|\bbot|\bai\b|portal|dashboard|shop|store|booking/i.test(q)) say("Yes, that's the kind of thing we build. Every project starts with a free 20-minute call and a fixed quote. Send Mohamed the details:", () => { addLink('Send your idea on WhatsApp', WA(`Hi Oravond, Ora sent me. I'd like: ${q}`)); setChips(['Pricing', 'Timelines', 'See our work']); });
+      else say("Good question. I'm a simple helper, so let me pass that straight to Mohamed.", () => { addLink('Send your question on WhatsApp', WA(`Hi Oravond, Ora sent me. My question: ${q}`)); setChips(['What do you build?', 'Pricing']); });
+    });
+    function open() {
+      panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); root.classList.add('open');
+      if (!greeted) { greeted = true; const hr = new Date().getHours(); say(`${hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening'}! I'm Ora, Oravond's helper bot. What can I help you with?`, () => setChips(['What do you build?', 'Pricing', 'Oravond Capture', 'Talk to a human'])); }
+      setTimeout(() => input.focus({ preventScroll: true }), 50);
+    }
+    function close() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); root.classList.remove('open'); }
+    btn.addEventListener('click', () => panel.hidden ? open() : close());
+    root.querySelector('.ora-x').addEventListener('click', () => { close(); btn.focus(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+    panel.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+    log.setAttribute('data-lenis-prevent', ''); panel.setAttribute('data-lenis-prevent', '');
+    setTimeout(() => root.classList.add('hello'), 6000);
+  })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
