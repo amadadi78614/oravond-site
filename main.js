@@ -29,7 +29,7 @@
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: false });
   const N = mobile ? 9000 : 22000;
   const Z = { v: 0 };
-  const S = { morph: 0, target: 0, dim: mobile ? .75 : 1, dimT: mobile ? .75 : 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
+  const S = { sc: mobile ? .8 : 1, scT: mobile ? .8 : 1, morph: 0, target: 0, dim: mobile ? .75 : 1, dimT: mobile ? .75 : 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
 
   function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
   const R = rnd(7);
@@ -124,7 +124,7 @@
   if (gl) {
     const vs = `#version 300 es
     in vec3 a0; in vec3 a1; in vec3 a2; in vec3 a3; in vec3 a4; in vec3 a5; in float aR; in float aF;
-    uniform float uMorph, uTime, uScroll, uAspect, uPR, uDim, uBurst, uZoom;
+    uniform float uMorph, uTime, uScroll, uAspect, uPR, uDim, uBurst, uZoom, uScale;
     uniform vec2 uOff, uMouse;
     out float vA; out float vHot;
     vec3 wave(vec3 q){ vec2 pv = vec2(.5, -.03); float an = sin(uTime*4.)*.45; vec2 r = q.xy - pv; return vec3(pv + mat2(cos(an), sin(an), -sin(an), cos(an)) * r, q.z); }
@@ -147,7 +147,7 @@
       p = ry(((t*.08 + uScroll*3.6) * face + uMouse.x*.45) * keep) * rx(((.25 + sin(uScroll*6.28)*.15) * face + uMouse.y*.25) * keep) * p;
       float z = p.z - 4.2 + uZoom*4.9;
       if (-z < .12) { gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; vA = 0.; vHot = 0.; return; }
-      vec4 c = vec4(p.x * 2.1 / uAspect, p.y * 2.1, 0., -z);
+      vec4 c = vec4(p.x * 2.1 * uScale / uAspect, p.y * 2.1 * uScale, 0., -z);
       vec2 ndc = c.xy / c.w + uOff;
       vec2 d = ndc - uMouse; float L = length(d * vec2(uAspect, 1.));
       ndc += normalize(d + .0001) * .09 * exp(-L*L*18.);
@@ -173,7 +173,7 @@
     A.forEach((arr, j) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'a' + j); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); });
     { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, rr, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'aR'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, gl.FLOAT, false, 0, 0); }
     { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, fl, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'aF'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 1, gl.FLOAT, false, 0, 0); }
-    ['uMorph', 'uTime', 'uScroll', 'uAspect', 'uPR', 'uDim', 'uBurst', 'uZoom', 'uOff', 'uMouse'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+    ['uMorph', 'uTime', 'uScroll', 'uAspect', 'uPR', 'uDim', 'uBurst', 'uZoom', 'uScale', 'uOff', 'uMouse'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.clearColor(0, 0, 0, 0);
   } else canvas.style.display = 'none';
 
@@ -243,14 +243,14 @@
     const dt = Math.min((now - last) / 1000, .05); last = now; T += reduce ? dt * .2 : dt;
     const k = 1 - Math.pow(.02, dt);
     S.morph += (S.target - S.morph) * (reduce ? 1 : k * .9);
-    S.dim += (S.dimT - S.dim) * k; S.ox += (S.oxT - S.ox) * k; S.oy += (S.oyT - S.oy) * k;
+    S.dim += (S.dimT - S.dim) * k; S.sc += (S.scT - S.sc) * k; S.ox += (S.oxT - S.ox) * k; S.oy += (S.oyT - S.oy) * k;
     S.mx += (S.mxT - S.mx) * k; S.my += (S.myT - S.my) * k; S.burst *= Math.pow(.15, dt);
     if (gl) {
       const max = document.documentElement.scrollHeight - innerHeight;
       gl.uniform1f(uni.uMorph, S.morph); gl.uniform1f(uni.uTime, T); gl.uniform1f(uni.uScroll, max > 0 ? scrollY / max : 0);
-      gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, (mobile ? 0 : S.ox) * (1 - Z.v), (mobile ? .05 : S.oy) * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
+      gl.uniform1f(uni.uZoom, Z.v); gl.uniform1f(uni.uScale, mobile ? S.sc + (1 - S.sc) * Z.v : 1); gl.uniform1f(uni.uDim, S.dim + Z.v * .4); gl.uniform1f(uni.uBurst, S.burst); gl.uniform2f(uni.uOff, S.ox * (1 - Z.v), S.oy * (1 - Z.v)); gl.uniform2f(uni.uMouse, S.mx, S.my);
       gl.clear(gl.COLOR_BUFFER_BIT); gl.bindVertexArray(S.vao); gl.drawArrays(gl.POINTS, 0, N);
-      if (IMG.prog) {
+      if (IMG.prog && !mobile) {
         if (IMG.next >= 0 && IMG.reveal < .03) { IMG.cur = IMG.next; IMG.next = -1; IMG.revealT = S.work ? 1 : 0; }
         if (IMG.next < 0) IMG.revealT = S.work ? 1 : 0;
         IMG.reveal += (IMG.revealT - IMG.reveal) * (1 - Math.pow(.04, dt));
@@ -302,7 +302,7 @@
     const s = +sec.dataset.shape;
     ScrollTrigger.create({
       trigger: sec, start: 'top 55%', end: 'bottom 45%',
-      onToggle: self => { if (sec.id === 'work') S.work = self.isActive; if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .75 : L[2]; }
+      onToggle: self => { if (sec.id === 'work') S.work = self.isActive; if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = ((mobile && sec.dataset.lookM) || sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = L[2]; S.scT = L[3] || 1; }
     });
   });
 
@@ -364,6 +364,11 @@
     });
     document.querySelector('.orb').addEventListener('pointerenter', () => { S.burst = 1.2; });
   }
+
+  /* nav gets a solid backing once the page scrolls */
+  const navEl = document.querySelector('.nav');
+  const navTick = () => navEl.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', navTick, { passive: true }); navTick();
 
   /* mobile menu */
   const mb = document.querySelector('.menu-btn'), mn = document.getElementById('m-nav');

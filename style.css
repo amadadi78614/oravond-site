@@ -284,3 +284,11 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 @media(min-width:761px) and (hover:hover){.plist img{display:none!important}}
 .work{min-height:100vh}
 @media(min-width:861px){.svc{max-width:62%}}
+
+/* solid top bar once scrolled, so text never runs under the logo */
+.nav{transition:background .3s}
+.nav.solid{mix-blend-mode:normal;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+/* caption sits on its own pill so it never clashes with text */
+.scene-cap{background:rgba(11,11,12,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+@media(max-width:760px){.scene-cap{left:50%;right:auto;transform:translateX(-50%);bottom:14px;white-space:nowrap}
+  .services .sec-head{margin-bottom:46vw}}
