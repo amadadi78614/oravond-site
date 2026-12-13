@@ -312,16 +312,11 @@
     document.querySelectorAll('main section:not(.hero) .line').forEach(line => {
       gsap.from(line.querySelectorAll('.ch'), { yPercent: 115, rotate: 6, duration: 1, stagger: .022, ease: 'expo.out', scrollTrigger: { trigger: line, start: 'top 88%' } });
     });
-    gsap.utils.toArray('.tag, .beta, .svc li, .prod-lead, .step, .prod-grid .pill, .prod-note, .brief, .cta-row').forEach(el => {
+    gsap.utils.toArray('.tag, .beta, .svc > li, .prod-lead, .step, .prod-grid .pill, .prod-note, .planner, .cta-row').forEach(el => {
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
     /* manifesto words light up */
     gsap.to('.scrub-words .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 80%', end: 'bottom 60%', scrub: true } });
-    /* process lines fill in sequence */
-    gsap.utils.toArray('.p4').forEach((el, i) => {
-      gsap.fromTo(el, { '--fill': '0%' }, { '--fill': '100%', ease: 'none', scrollTrigger: { trigger: '.steps4', start: `top ${80 - i * 8}%`, end: `top ${55 - i * 8}%`, scrub: true } });
-      gsap.from(el, { y: 60, opacity: 0, duration: 1, delay: i * .08, ease: 'power3.out', scrollTrigger: { trigger: '.steps4', start: 'top 85%' } });
-    });
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
   }
 
@@ -373,14 +368,6 @@
   mb.addEventListener('click', () => setMenu(mn.hidden));
   mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false), { capture: true }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !mn.hidden) { setMenu(false); mb.focus(); } });
-
-  /* enquiry brief pre-fills WhatsApp */
-  const wa = document.getElementById('waBtn');
-  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === ch));
-    wa.href = 'https://wa.me/27835078601?text=' + encodeURIComponent(`Hi Oravond, I'd like to talk about ${ch.dataset.need}. Here's a bit about the project:`);
-  }));
-
 
   /* ---------- Ora, the chat helper ---------- */
   (() => {
@@ -445,4 +432,92 @@
   const open = li => { if (li.classList.contains('on')) return; items.forEach(x => x.classList.remove('on')); li.classList.add('on'); count(li); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650); };
   items.forEach(li => { li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button'); li.addEventListener('click', () => open(li)); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(li); } }); });
   const first = document.querySelector('.svc > li.on'); if (first) count(first);
+})();
+
+/* project planner: decision tree that builds a blueprint */
+(() => {
+  const root = document.getElementById('planner'); if (!root) return;
+  const stage = root.querySelector('.pl-stage'), back = root.querySelector('.pl-back'), bars = root.querySelectorAll('.pl-prog i');
+  const IC = {
+    web: '<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M7 8h.01M10 8h.01"/></svg>',
+    app: '<svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M11 5v22M15 21v-5M20 21v-9M25 21v-7"/></svg>',
+    mob: '<svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/></svg>',
+    bot: '<svg viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="15" rx="4"/><path d="M16 10V5M12 17h.01M20 17h.01"/></svg>',
+    q: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12.5 12.5a3.5 3.5 0 1 1 4.5 3.4c-.7.3-1 .9-1 1.6v1M16 23h.01"/></svg>'
+  };
+  const TYPES = {
+    web: { t: 'Website', s: 'Get found, show what you do, win enquiries', demo: 0, base: 3, per: .5, label: 'Website',
+      f: ['Show services & prices', 'Take bookings', 'Sell online (shop)', 'Capture quote requests', 'Blog or news', 'Gallery & reviews'] },
+    app: { t: 'Web app / portal', s: 'Logins, dashboards, your data in one place', demo: 1, base: 5, per: 1, label: 'Web application',
+      f: ['User logins & roles', 'Dashboards & reports', 'Online payments', 'Upload & manage files', 'Client portal', 'Replace a spreadsheet'] },
+    mob: { t: 'Mobile app', s: 'Android & iPhone, in your customers’ pockets', demo: 2, base: 6, per: 1, label: 'Mobile app',
+      f: ['Bookings or orders', 'Push notifications', 'Payments in the app', 'Works offline', 'Loyalty or points', 'Staff-only app'] },
+    bot: { t: 'Automate admin', s: 'Let AI do the repetitive paperwork', demo: 4, base: 3, per: .75, label: 'Automation with AI',
+      f: ['Read invoices & receipts', 'Sort incoming emails', 'Reconcile statements', 'Auto-send reports', 'Chat assistant for customers', 'Capture into Excel or ERP'] },
+    q: { t: 'Not sure yet', s: 'Tell us the problem, we’ll suggest the build' }
+  };
+  const PROB = [['Customers can’t find us online', 'web', 'Show services & prices'], ['Bookings happen by phone or WhatsApp', 'web', 'Take bookings'], ['I want to sell online', 'web', 'Sell online (shop)'],
+    ['Too much paperwork and capturing', 'bot', 'Read invoices & receipts'], ['Spreadsheets everywhere', 'app', 'Replace a spreadsheet'], ['My team needs a tool on their phones', 'mob', 'Staff-only app']];
+  const S = { step: 0, type: null, feats: [], who: 'My customers', when: 'In 1–2 months', idea: '', name: '' };
+  const hist = [];
+  const go = (n, push = true) => { if (push) hist.push(S.step); S.step = n; render(); };
+  back.onclick = () => { if (hist.length) { S.step = hist.pop(); render(); } };
+  const chips = (list, sel, multi) => `<div class="pl-chips">${list.map(x => `<button type="button" class="pl-chip${(multi ? sel.includes(x) : sel === x) ? ' on' : ''}" data-v="${x}" aria-pressed="${multi ? sel.includes(x) : sel === x}">${x}</button>`).join('')}</div>`;
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function render() {
+    bars.forEach((b, i) => b.classList.toggle('on', i <= Math.min(S.step, 3)));
+    back.hidden = S.step === 0;
+    let h = '';
+    if (S.step === 0) {
+      h = `<h3 class="pl-q">What are you building?</h3><p class="pl-sub">Pick the closest one.</p><div class="pl-tiles">${Object.entries(TYPES).map(([k, v]) => `<button type="button" class="pl-tile" data-k="${k}">${IC[k]}<b>${v.t}</b><small>${v.s}</small></button>`).join('')}</div>`;
+    } else if (S.step === 1) {
+      if (S.type === 'q') h = `<h3 class="pl-q">What’s the problem?</h3><p class="pl-sub">Pick the one that hurts most.</p>${chips(PROB.map(p => p[0]), '', false)}`;
+      else { const T = TYPES[S.type]; h = `<h3 class="pl-q">What must it do?</h3><p class="pl-sub">Tap all that apply.</p>${chips(T.f, S.feats, true)}<button type="button" class="pl-next" ${S.feats.length ? '' : 'disabled'}>Next &rarr;</button>`; }
+    } else if (S.step === 2) {
+      h = `<h3 class="pl-q">Who and when?</h3><p class="pl-label">Who will use it</p>${chips(['My customers', 'My staff', 'Both'], S.who, false)}<p class="pl-label">When do you need it</p>${chips(['As soon as possible', 'In 1–2 months', 'No rush'], S.when, false)}<button type="button" class="pl-next">Next &rarr;</button>`;
+    } else if (S.step === 3) {
+      h = `<h3 class="pl-q">Your idea in one line</h3><p class="pl-sub">Optional, but it helps us come back with something specific.</p><input class="pl-in" id="plName" placeholder="Business name" value="${esc(S.name)}" autocomplete="organization"><textarea class="pl-in" id="plIdea" rows="3" placeholder="e.g. A booking site for my salon with deposits paid online">${esc(S.idea)}</textarea><button type="button" class="pl-next">Show my blueprint &rarr;</button>`;
+    } else {
+      const T = TYPES[S.type];
+      const extra = { web: ['Mobile-first design', 'Set up for Google search'], app: ['Secure hosting & backups', 'Works on phone and desktop'], mob: ['Published to Google Play', 'Ready for the App Store'], bot: ['Runs day and night', 'You approve anything unusual'] }[S.type];
+      let wk = T.base + T.per * S.feats.length; if (S.who === 'Both') wk += 1; if (S.when === 'As soon as possible') wk = Math.max(T.base, wk - 1);
+      const lo = Math.max(2, Math.round(wk)), hi = lo + (lo > 5 ? 2 : 1);
+      const ph = [['Discover', 1], ['Design', Math.max(1, Math.round(lo * .25))], ['Build', Math.max(1, Math.round(lo * .55))], ['Launch', 1]];
+      const tot = ph.reduce((a, p) => a + p[1], 0);
+      const title = (S.name ? S.name + ' ' : '') + T.label;
+      const demo = document.querySelectorAll('.svc .demo')[T.demo];
+      h = `<div class="bp"><div><span class="bp-tag">Your blueprint</span><h3>${esc(title)}</h3>${S.idea ? `<p class="bp-idea">“${esc(S.idea)}”</p>` : ''}<ul class="bp-list">${[...S.feats, ...extra].map((f, i) => `<li style="animation-delay:${i * .08}s">${esc(f)}</li>`).join('')}</ul>
+        <p class="bp-time">Estimated timeline</p><div class="bp-weeks">${lo}–${hi} weeks</div><div class="bp-bar">${ph.map(p => `<span style="flex:${p[1] / tot}">${p[0]}</span>`).join('')}</div>
+        <p class="bp-note">For ${S.who === "Both" ? "customers and staff" : S.who.replace("My ", "your ")} · ${S.when.toLowerCase()}. Fixed quote after a free 20-minute call, no surprises later.</p>
+        <div class="bp-acts"><a class="pl-next" id="bpWa" target="_blank" rel="noopener">Send this blueprint on WhatsApp</a><a class="alt" id="bpMail">Email it</a><button type="button" class="alt" id="bpAgain">Start over</button></div></div>
+        <div class="bp-vis">${demo ? demo.outerHTML : ''}</div></div>`;
+      const msg = `Hi Oravond, here's my project blueprint:\n\n${title}\nMust do: ${S.feats.join(', ')}\nFor: ${S.who}\nTiming: ${S.when}\n${S.idea ? 'Idea: ' + S.idea + '\n' : ''}Your estimate: ${lo}–${hi} weeks`;
+      stage.innerHTML = h;
+      stage.querySelector('#bpWa').href = 'https://wa.me/27835078601?text=' + encodeURIComponent(msg);
+      stage.querySelector('#bpMail').href = 'mailto:buyngain786@gmail.com?subject=' + encodeURIComponent('Project blueprint: ' + title) + '&body=' + encodeURIComponent(msg);
+      stage.querySelector('#bpAgain').onclick = () => { Object.assign(S, { type: null, feats: [], idea: '', name: '' }); hist.length = 0; go(0, false); };
+      const k = stage.querySelectorAll('[data-n]'); k.forEach(el => el.textContent = (+el.dataset.n).toLocaleString('en-ZA') + (el.dataset.s || ''));
+      done(); return;
+    }
+    stage.innerHTML = h; done();
+  }
+  function done() {
+    stage.style.animation = 'none'; void stage.offsetWidth; stage.style.animation = '';
+    if (window.ScrollTrigger) clearTimeout(done.t), done.t = setTimeout(() => ScrollTrigger.refresh(), 500);
+  }
+  stage.addEventListener('click', e => {
+    const tile = e.target.closest('.pl-tile'), chip = e.target.closest('.pl-chip'), next = e.target.closest('.pl-next');
+    if (tile) { S.type = tile.dataset.k; S.feats = []; go(1); return; }
+    if (chip) {
+      const v = chip.dataset.v, wrap = chip.parentElement;
+      if (S.step === 1 && S.type === 'q') { const p = PROB.find(x => x[0] === v); S.type = p[1]; S.feats = [p[2]]; S.step = 1; go(1); return; }
+      if (S.step === 1) { S.feats = S.feats.includes(v) ? S.feats.filter(x => x !== v) : [...S.feats, v]; chip.classList.toggle('on'); chip.setAttribute('aria-pressed', chip.classList.contains('on')); const n = stage.querySelector('.pl-next'); if (n) n.disabled = !S.feats.length; return; }
+      if (S.step === 2) { const label = wrap.previousElementSibling.textContent; if (/use/.test(label)) S.who = v; else S.when = v; wrap.querySelectorAll('.pl-chip').forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); }); return; }
+    }
+    if (next && next.tagName === 'BUTTON') {
+      if (S.step === 3) { S.name = stage.querySelector('#plName').value.trim().slice(0, 60); S.idea = stage.querySelector('#plIdea').value.trim().slice(0, 240); }
+      go(S.step + 1);
+    }
+  });
+  render();
 })();
