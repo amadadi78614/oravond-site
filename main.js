@@ -354,7 +354,7 @@
       el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .35, y: (e.clientY - r.top - r.height / 2) * .35, duration: .4, ease: 'power3.out' }); });
       el.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
     });
-    document.querySelector('.orb').addEventListener('pointerenter', () => { S.burst = 1.2; });
+    document.querySelector('.orb')?.addEventListener('pointerenter', () => { S.burst = 1.2; });
   }
 
   /* nav gets a solid backing once the page scrolls */
