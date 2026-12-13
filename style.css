@@ -565,3 +565,21 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .bp{grid-template-columns:1fr}
 .plan{padding-bottom:clamp(20px,4vh,40px)!important}
 @media(max-width:760px){footer{padding-bottom:96px!important}}
+
+/* live glow demo: cursor picks a service, booking drawer slides in from the right */
+.gsite{position:relative;overflow:hidden}
+.gcur{position:absolute;width:20px;height:20px;fill:#fff;stroke:#0b0b0c;stroke-width:1.5;left:0;top:0;z-index:5;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:gcur 8s infinite}
+@keyframes gcur{0%{transform:translate(40px,260px)}18%,26%{transform:translate(calc(var(--w,300px)*.5),200px)}40%,48%{transform:translate(calc(var(--w,300px)*.86),14px)}62%,74%{transform:translate(calc(var(--w,300px)*.72),80px)}100%{transform:translate(40px,260px)}}
+.gcards span.hot{animation:tk .5s .2s forwards,gpick 8s infinite}
+@keyframes gpick{0%,20%{box-shadow:none;transform:none}22%,30%{box-shadow:0 0 0 2px var(--a);transform:scale(.96)}34%,100%{box-shadow:0 0 0 2px var(--a);transform:none}}
+.gnav em{animation:gpress 8s infinite}
+@keyframes gpress{0%,42%{transform:none}44%{transform:scale(.9)}47%,100%{transform:none}}
+.gdraw{position:absolute;top:0;right:0;bottom:0;width:58%;background:#151517;border-left:1px solid #2c2c30;padding:14px;display:grid;align-content:start;gap:8px;transform:translateX(105%);animation:gdraw 8s infinite;box-shadow:-20px 0 40px rgba(0,0,0,.5)}
+@keyframes gdraw{0%,46%{transform:translateX(105%)}52%,90%{transform:none}96%,100%{transform:translateX(105%)}}
+.gdraw small{font:600 9px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.gdraw b{font:400 20px var(--disp);text-transform:uppercase;color:#fff}
+.gslots{display:flex;gap:5px}.gslots span{flex:1;text-align:center;font:500 10px var(--ui);background:#232326;color:#cfcac0;border-radius:7px;padding:6px 0}
+.gslots span.on{animation:gslot 8s infinite}
+@keyframes gslot{0%,64%{background:#232326;color:#cfcac0}66%,100%{background:var(--a);color:#0b0b0c;font-weight:700}}
+.gok{font:600 11px var(--ui);color:#7fd49b;background:rgba(127,212,155,.12);border-radius:8px;padding:8px;opacity:0;animation:gok 8s infinite}
+@keyframes gok{0%,72%{opacity:0;transform:translateY(6px)}76%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
