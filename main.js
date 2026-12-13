@@ -485,12 +485,11 @@
       const ph = [['Discover', 1], ['Design', Math.max(1, Math.round(lo * .25))], ['Build', Math.max(1, Math.round(lo * .55))], ['Launch', 1]];
       const tot = ph.reduce((a, p) => a + p[1], 0);
       const title = (S.name ? S.name + ' ' : '') + T.label;
-      const demo = document.querySelectorAll('.svc .demo')[T.demo];
       h = `<div class="bp"><div><span class="bp-tag">Your blueprint</span><h3>${esc(title)}</h3>${S.idea ? `<p class="bp-idea">“${esc(S.idea)}”</p>` : ''}<ul class="bp-list">${[...S.feats, ...extra].map((f, i) => `<li style="animation-delay:${i * .08}s">${esc(f)}</li>`).join('')}</ul>
         <p class="bp-time">Estimated timeline</p><div class="bp-weeks">${lo}–${hi} weeks</div><div class="bp-bar">${ph.map(p => `<span style="flex:${p[1] / tot}">${p[0]}</span>`).join('')}</div>
         <p class="bp-note">For ${S.who === "Both" ? "customers and staff" : S.who.replace("My ", "your ")} · ${S.when.toLowerCase()}. Fixed quote after a free 20-minute call, no surprises later.</p>
         <div class="bp-acts"><a class="pl-next" id="bpWa" target="_blank" rel="noopener">Send this blueprint on WhatsApp</a><a class="alt" id="bpMail">Email it</a><button type="button" class="alt" id="bpAgain">Start over</button></div></div>
-        <div class="bp-vis">${demo ? demo.outerHTML : ''}</div></div>`;
+        </div>`;
       const msg = `Hi Oravond, here's my project blueprint:\n\n${title}\nMust do: ${S.feats.join(', ')}\nFor: ${S.who}\nTiming: ${S.when}\n${S.idea ? 'Idea: ' + S.idea + '\n' : ''}Your estimate: ${lo}–${hi} weeks`;
       stage.innerHTML = h;
       stage.querySelector('#bpWa').href = 'https://wa.me/27835078601?text=' + encodeURIComponent(msg);
@@ -520,4 +519,5 @@
     }
   });
   render();
+  document.querySelectorAll('.plan-go').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); S.type = a.dataset.plan; S.feats = []; hist.length = 0; hist.push(0); S.step = 1; render(); }));
 })();
