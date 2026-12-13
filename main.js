@@ -379,7 +379,7 @@
       build: ["We design and build websites, web apps, Android and mobile apps, bespoke business software and automation with AI.", ['Pricing', 'Timelines', 'See our work']],
       price: ["Every project gets a fixed quote after a free 20-minute call, so you know the cost before we start. No hourly surprises.", ['Book the free call', 'Timelines']],
       time: ["Simple websites usually take 1 to 3 weeks. Web apps and mobile apps take longer, depending on features. We agree the timeline upfront.", ['Book the free call', 'Pricing']],
-      capture: ["Oravond Capture turns batches of invoices and receipts into clean data for Excel or your ERP. Files are deleted after processing. It's in beta, and early users are welcome.", ['Join the beta', 'What else do you build?']],
+      capture: ["Oravond Capture turns a batch of PDF invoices into clean data for Excel in seconds. Your invoices are read on your own device and never uploaded. It's in beta and free to try.", ['Try it now', 'What else do you build?']],
       work: ["Have a look at Lowveld Padel, S Packery Inc. and Valencia Islamic School, all live. Scroll to Shipped & Live, or I can take you there.", ['Take me there', 'Book the free call']],
       human: ["Sure. Tap below and you'll be chatting with Mohamed on WhatsApp.", []]
     };
@@ -397,7 +397,7 @@
       add(t, 'me');
       const map = { 'What do you build?': 'build', 'What else do you build?': 'build', 'Pricing': 'price', 'Timelines': 'time', 'Oravond Capture': 'capture', 'See our work': 'work', 'Talk to a human': 'human' };
       if (t === 'Book the free call') { say("Great. I'll open WhatsApp with a message ready to send.", () => { addLink('Book the free 20-minute call', WA("Hi Oravond, I'd like to book the free 20-minute call.")); setChips(['Pricing', 'Timelines']); }); return; }
-      if (t === 'Join the beta') { say("Lovely. Tap below to request early access.", () => { addLink('Join the Capture beta', WA("Hi Oravond, I'd like early access to Oravond Capture.")); setChips(['What do you build?']); }); return; }
+      if (t === 'Try it now') { say("Here you go. Drop a few invoices in, or try the samples.", () => { addLink('Open Oravond Capture', 'capture.html'); setChips(['What do you build?']); }); return; }
       if (t === 'Take me there') { close(); const w = document.getElementById('work'); lenis ? lenis.scrollTo(w) : w.scrollIntoView(); return; }
       answer(map[t] || 'build');
     }
