@@ -3,185 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oravond · Software that does the admin</title>
-<meta name="description" content="Oravond builds focused software that removes manual work: invoice and receipt capture first, more products to follow.">
-<meta name="claude:search" content="Landing page for Oravond, a software studio. Dark navy hero with an animated stack of documents turning into a clean data table, product cards for Oravond Capture (invoice and receipt capture, early access) and Aadam's Delights (recipe app, in development), principles, and an early-access WhatsApp/email contact.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1020'/%3E%3Ccircle cx='20' cy='20' r='10' fill='none' stroke='%237c9cff' stroke-width='4'/%3E%3Ccircle cx='28' cy='12' r='3.5' fill='%2322d3ee'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#070b16;--bg2:#0d1426;--card:#111a30;--line:#1f2a45;--ink:#eef2fb;--mut:#9aa6c0;--a:#7c9cff;--b:#22d3ee;--ok:#34d399}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
-a{color:inherit}
-.w{max-width:1180px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px);background:var(--card)}
-.btn.p{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#06101f}
-.btn:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-section{padding-block:96px}
-.k{font:600 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
-.sh{max-width:640px;margin-bottom:44px}
-.sh h2{font-size:clamp(32px,4.4vw,48px);margin:14px 0 12px}
-.sh p{margin:0;color:var(--mut);font-size:17px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-nav{position:sticky;top:0;z-index:5;background:rgba(7,11,22,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;min-height:64px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight";letter-spacing:-.02em;text-decoration:none}
-.logo svg{width:30px;height:30px}
-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{display:inline-block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:500;font-size:15px}
-nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--card)}
-@media(max-width:640px){nav ul li:not(:last-child){display:none}}
-
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20% auto 30%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(124,156,255,.22),transparent);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);pointer-events:none}
-.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;min-height:calc(100svh - 65px);padding-block:56px}
-.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut);margin-bottom:22px}
-.pill b{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.hero h1{font-size:clamp(42px,6vw,72px);font-weight:800}
-.hero h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:19px;max-width:30em;margin:22px 0 32px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-
-.demo{background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.demo svg{width:100%;height:auto;display:block}
-.demo .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:12px}
-.doc{animation:fly2 6s ease-in-out infinite}
-.doc.d2{animation-delay:2s}.doc.d3{animation-delay:4s}
-@keyframes fly2{0%{opacity:0;transform:translateX(-20px)}8%{opacity:1;transform:translateX(0)}30%{opacity:1;transform:translateX(0)}46%{opacity:0;transform:translateX(150px)}100%{opacity:0;transform:translateX(150px)}}
-.scan{animation:scan 2s linear infinite}
-@keyframes scan{0%{transform:translateY(0)}50%{transform:translateY(86px)}100%{transform:translateY(0)}}
-.row{opacity:0;animation:row 6s ease infinite}
-.row.r2{animation-delay:.5s}.row.r3{animation-delay:1s}.row.r4{animation-delay:1.5s}
-@keyframes row{0%,40%{opacity:0;transform:translateY(6px)}50%,92%{opacity:1;transform:none}100%{opacity:0}}
-@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0;gap:40px}}
-
-.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;overflow:hidden}
-.pc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c,linear-gradient(90deg,var(--a),var(--b)))}
-.pc .top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-.pc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line)}
-.pc .ic svg{width:26px;height:26px;fill:none;stroke:var(--s,var(--a));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st{margin-left:auto;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
-.st.on{color:var(--ok);border-color:rgba(52,211,153,.4)}
-.pc h3{font-size:26px;margin-bottom:8px}
-.pc>p{color:var(--mut);margin:0 0 18px}
-.pc ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:9px}
-.pc li{display:flex;gap:10px;font-size:15px}
-.pc li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--s,var(--a))}
-@media(max-width:820px){.prods{grid-template-columns:minmax(0,1fr)}}
-
-.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.pr div{background:var(--bg2);padding:28px}
-.pr b{display:block;font:700 40px "Inter Tight";background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
-.pr h3{font-size:18px;margin-bottom:6px}
-.pr p{margin:0;color:var(--mut);font-size:15px}
-@media(max-width:900px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.pr{grid-template-columns:minmax(0,1fr)}}
-
-.cta .w>div{border-radius:28px;padding:56px clamp(24px,5vw,64px);background:radial-gradient(circle at 85% 20%,rgba(34,211,238,.25),transparent 50%),linear-gradient(135deg,#16224a,#0d1426);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.cta h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
-.cta p{margin:0;color:var(--mut);font-size:17px}
-.cta .btns{justify-content:flex-end}
-@media(max-width:820px){.cta .w>div{grid-template-columns:minmax(0,1fr)}.cta .btns{justify-content:flex-start}}
-
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:14px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-</style>
+<title>Oravond · We build what's next</title>
+<meta name="description" content="Oravond is a software studio. Websites, web apps, Android and mobile apps, bespoke software and automation.">
+<meta name="claude:search" content="Oravond software studio landing page. Black background with a live particle scene that morphs as you scroll: a ring, floating documents, a data grid, a phone and a galaxy. Oversized animated headlines, a word-by-word manifesto, a services list, a horizontally scrolling portfolio of real projects (S Packery Inc, Lowveld Padel, Valencia Islamic School, Sawt Reader, Aadam's Delights), the Oravond Capture product, and a large contact call to action with WhatsApp and email.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Oravond · We build what's next">
+<meta property="og:description" content="Websites, web apps, Android and mobile apps, bespoke software and automation.">
+<meta property="og:image" content="https://oravond.com/og.jpg">
+<meta property="og:url" content="https://oravond.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%230b0b0c'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23f1efe9' stroke-width='5'/%3E%3Ccircle cx='31' cy='9' r='4' fill='%23ff5b1f'/%3E%3C/svg%3E">
+<link rel="preload" href="anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
+<body class="loading">
 
-<nav><div class="w">
-<a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="20" cy="20" r="13" fill="none" stroke="url(#og)" stroke-width="5"/><circle cx="30" cy="10" r="4.5" fill="#22d3ee"/></svg>Oravond</a>
-<ul><li><a href="#products">Products</a></li><li><a href="#principles">Principles</a></li><li><a href="#access">Early access</a></li></ul>
-</div></nav>
-
-<header class="hero" id="top"><div class="w">
-<div>
-<div class="pill"><b></b>Now taking early-access users</div>
-<h1>Software that does <span>the admin.</span></h1>
-<p class="lead">Oravond builds focused products that remove manual work. Each one does a single job well, is priced simply, and never keeps your data longer than it needs to.</p>
-<div class="btns"><a class="btn p" href="#products">See the products</a><a class="btn" href="#access">Get early access</a></div>
+<div class="loader" aria-hidden="true">
+  <div class="loader-word"><span>O</span><span>R</span><span>A</span><span>V</span><span>O</span><span>N</span><span>D</span></div>
+  <div class="loader-count"><b id="count">000</b></div>
 </div>
 
-<div class="demo" aria-label="Illustration: invoices and receipts go in, clean structured data comes out">
-<svg viewBox="0 0 520 300" role="img">
-<title>Documents in, data out</title>
-<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c9cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-<!-- inbox stack -->
-<g transform="translate(20,60)">
-<rect x="0" y="0" width="120" height="160" rx="12" fill="#0b1224" stroke="#1f2a45"/>
-<text x="14" y="24" fill="#9aa6c0" font-size="12" font-family="Inter">Inbox · 1,240</text>
-<g class="doc"><rect x="18" y="40" width="84" height="100" rx="6" fill="#eef2fb"/><rect x="28" y="54" width="40" height="6" rx="3" fill="#7c9cff"/><rect x="28" y="70" width="64" height="4" rx="2" fill="#c7cfe0"/><rect x="28" y="80" width="56" height="4" rx="2" fill="#c7cfe0"/><rect x="28" y="90" width="60" height="4" rx="2" fill="#c7cfe0"/><rect x="28" y="116" width="30" height="8" rx="2" fill="#0b1224"/></g>
-<g class="doc d2"><rect x="18" y="40" width="84" height="100" rx="6" fill="#dfe6f5"/><rect x="28" y="54" width="34" height="6" rx="3" fill="#22d3ee"/><rect x="28" y="70" width="60" height="4" rx="2" fill="#b7c1d6"/><rect x="28" y="80" width="64" height="4" rx="2" fill="#b7c1d6"/><rect x="28" y="116" width="36" height="8" rx="2" fill="#0b1224"/></g>
-<g class="doc d3"><rect x="18" y="40" width="84" height="100" rx="6" fill="#ffffff"/><rect x="28" y="54" width="46" height="6" rx="3" fill="#34d399"/><rect x="28" y="70" width="56" height="4" rx="2" fill="#c7cfe0"/><rect x="28" y="80" width="62" height="4" rx="2" fill="#c7cfe0"/><rect x="28" y="116" width="28" height="8" rx="2" fill="#0b1224"/></g>
-</g>
-<!-- engine -->
-<g transform="translate(200,90)">
-<rect x="0" y="0" width="100" height="100" rx="22" fill="url(#hg)"/>
-<rect x="8" y="8" width="84" height="84" rx="16" fill="#0b1224"/>
-<circle cx="50" cy="50" r="20" fill="none" stroke="url(#hg)" stroke-width="5"/><circle cx="64" cy="36" r="6" fill="#22d3ee"/>
-<g class="scan"><rect x="8" y="5" width="84" height="2" fill="#22d3ee" opacity=".8"/></g>
-</g>
-<path d="M150 140 H190 M310 140 H340" stroke="#7c9cff" stroke-width="2" stroke-dasharray="4 6"/>
-<!-- table -->
-<g transform="translate(350,48)" font-family="Inter" font-size="11">
-<rect x="0" y="0" width="160" height="184" rx="12" fill="#0b1224" stroke="#1f2a45"/>
-<text x="12" y="22" fill="#9aa6c0">Supplier</text><text x="104" y="22" fill="#9aa6c0">Total</text>
-<line x1="0" y1="32" x2="160" y2="32" stroke="#1f2a45"/>
-<g class="row"><text x="12" y="54" fill="#eef2fb">Acme Supplies</text><text x="104" y="54" fill="#eef2fb">4 210.00</text></g>
-<g class="row r2"><text x="12" y="82" fill="#eef2fb">Northline Fuel</text><text x="104" y="82" fill="#eef2fb">860.50</text></g>
-<g class="row r3"><text x="12" y="110" fill="#eef2fb">Metro Courier</text><text x="104" y="110" fill="#eef2fb">312.80</text></g>
-<g class="row r4"><text x="12" y="138" fill="#eef2fb">Brightway Ltd</text><text x="104" y="138" fill="#eef2fb">1 625.00</text></g>
-<rect x="12" y="156" width="136" height="18" rx="9" fill="rgba(52,211,153,.15)"/><text x="80" y="169" fill="#34d399" text-anchor="middle">VAT checked ✓</text>
-</g>
-</svg>
-<div class="lbl"><span>PDFs, photos, WhatsApp</span><span>Excel, CSV, your ERP</span></div>
-</div>
-</div></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-<section id="products"><div class="w">
-<div class="sh"><span class="k">Products</span><h2>Built to do one job well</h2><p>We start with the work people hate doing by hand, then turn the fix into a product anyone can use.</p></div>
-<div class="prods">
-<article class="pc">
-<div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><span class="st on">Early access</span></div>
-<h3>Oravond Capture</h3>
-<p>Reads invoices and receipts, single or in bulk, and turns them into clean data ready for your books.</p>
-<ul><li>Upload PDFs and photos, or send them on WhatsApp</li><li>Supplier, dates, line items, totals and VAT pulled out</li><li>Export to Excel, CSV or straight into your ERP</li><li>Files deleted after processing, nothing kept</li></ul>
-<a class="btn p" href="https://wa.me/27835078601?text=Hi%2C%20I%27d%20like%20early%20access%20to%20Oravond%20Capture.">Request early access</a>
-</article>
-<article class="pc" style="--c:linear-gradient(90deg,#34d399,#a3e635);--s:#34d399">
-<div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 13a4 4 0 0 1 1-7.9A5 5 0 0 1 17 5a4 4 0 0 1 1 8z"/><path d="M7 13v7h10v-7"/></svg></div><span class="st">In development</span></div>
-<h3>Aadam's Delights</h3>
-<p>A recipe app for families and home cooks: save your own recipes, credit where they came from, and share them.</p>
-<ul><li>Add recipes with photos and comments</li><li>Every recipe credits its source</li><li>Share with family and friends</li><li>Trending recipes on the home screen</li></ul>
-<a class="btn" href="https://wa.me/27835078601?text=Hi%2C%20please%20let%20me%20know%20when%20Aadam%27s%20Delights%20launches.">Notify me at launch</a>
-</article>
-</div>
-</div></section>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Oravond home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="31.5" cy="8.5" r="4.5" fill="#ff5b1f"/></svg>
+    oravond
+  </a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#product">Product</a>
+    <a class="pill magnet" href="#contact">Start a project</a>
+  </nav>
+</header>
 
-<section id="principles" style="padding-top:0"><div class="w">
-<div class="sh"><span class="k">Principles</span><h2>How we build</h2></div>
-<div class="pr">
-<div><b>01</b><h3>One job, done well</h3><p>No bloated suites. Each product solves one problem end to end.</p></div>
-<div><b>02</b><h3>Your data stays yours</h3><p>We process what you send and delete it. Nothing is kept or resold.</p></div>
-<div><b>03</b><h3>Simple pricing</h3><p>Clear per-use or monthly pricing, shown upfront, no surprises.</p></div>
-<div><b>04</b><h3>Works with your tools</h3><p>Excel, accounting packages and ERPs. No need to change systems.</p></div>
-</div>
-</div></section>
+<main>
 
-<section class="cta" id="access" style="padding-top:0"><div class="w"><div>
-<div><h2>Be one of the first users</h2><p>Early-access users try new products first and help shape what we build next.</p></div>
-<div class="btns"><a class="btn p" href="https://wa.me/27835078601?text=Hi%2C%20I%27d%20like%20early%20access%20to%20Oravond.">WhatsApp us</a><a class="btn" href="mailto:buyngain786@gmail.com?subject=Oravond%20early%20access">Email us</a></div>
-</div></div></section>
+<section class="hero" id="top" data-shape="0" data-look=".38,.12,1">
+  <p class="eyebrow reveal-up">Software studio · Websites · Apps · Automation</p>
+  <h1 class="mega">
+    <span class="line"><span class="split">We build</span></span>
+    <span class="line"><span class="split accent">what's next</span></span>
+  </h1>
+  <div class="sig-wrap" aria-hidden="true">
+    <div class="mark">
+      <svg viewBox="0 0 120 120"><circle class="ring" cx="56" cy="64" r="36" pathLength="1"/><circle class="dot" cx="92" cy="26" r="0"/></svg>
+      <span class="word">oravond</span>
+    </div>
+    <p class="sig-sub">Software studio · Est. 2026</p>
+  </div>
+  <div class="hero-foot">
+    <p class="reveal-up">Websites, web apps, Android and mobile apps, bespoke software and automation, built to move people and to work hard every day.</p>
+    <div class="scroll-cue reveal-up"><span></span>Scroll</div>
+  </div>
+</section>
 
-<footer><div class="w"><span id="yr">© Oravond</span><span>Oravond is a brand of <a href="https://buyngain.co.za">Buy-N-Gain SA (Pty) Ltd</a></span></div></footer>
-<script>document.getElementById('yr').textContent='© '+new Date().getFullYear()+' Oravond';</script>
+<section class="manifesto" data-shape="1" data-look="0,0,.5">
+  <p class="scrub-words">Most software is either beautiful or useful. We refuse to choose. Every screen we ship has to look like the future and quietly remove a job somebody hates doing.</p>
+</section>
+
+<section class="services" id="services" data-shape="2" data-look=".42,0,.8">
+  <div class="sec-head">
+    <span class="tag">01 / Services</span>
+    <h2 class="big"><span class="line"><span class="split">What we make</span></span></h2>
+  </div>
+  <ol class="svc">
+    <li><span class="n">01</span><h3>Websites</h3><p>Immersive, fast sites that make people stop scrolling and start asking.</p></li>
+    <li><span class="n">02</span><h3>Web applications</h3><p>Portals, dashboards and platforms with real logins, data and payments.</p></li>
+    <li><span class="n">03</span><h3>Android &amp; mobile apps</h3><p>Native-feel apps, published to Google Play and ready for the App Store.</p></li>
+    <li><span class="n">04</span><h3>Bespoke software</h3><p>Built around how your business actually works, not the other way round.</p></li>
+    <li><span class="n">05</span><h3>Automation &amp; AI</h3><p>Bots and AI agents that read, sort, reconcile and report while you sleep.</p></li>
+  </ol>
+</section>
+
+<section class="work" id="work" data-shape="3" data-look="0,.05,.35">
+  <div class="sec-head">
+    <span class="tag">02 / Selected work</span>
+    <h2 class="big"><span class="line"><span class="split">Shipped &amp; live</span></span></h2>
+  </div>
+  <ul class="plist">
+    <li><a href="https://www.lowveldpadel.co.za/" target="_blank" rel="noopener" data-img="lowveld.jpg"><span class="pn">01</span><span class="pt">Lowveld Padel</span><span class="pk">Web platform</span><span class="pu">lowveldpadel.co.za ↗</span><img src="lowveld.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="https://www.packery.co.za/" target="_blank" rel="noopener" data-img="packery.jpg"><span class="pn">02</span><span class="pt">S Packery Inc.</span><span class="pk">Corporate website</span><span class="pu">packery.co.za ↗</span><img src="packery.jpg" alt="" loading="lazy"></a></li>
+    <li><a href="https://vischool.co.za/" target="_blank" rel="noopener" data-img="vis.jpg"><span class="pn">03</span><span class="pt">Valencia Islamic School</span><span class="pk">Website &amp; learning hub</span><span class="pu">vischool.co.za ↗</span><img src="vis.jpg" alt="" loading="lazy"></a></li>
+    <li><div class="row" data-img="sawt"><span class="pn">04</span><span class="pt">Sawt Reader</span><span class="pk">Android app</span><span class="pu">Google Play</span></div></li>
+    <li><div class="row" data-img="delights"><span class="pn">05</span><span class="pt">Aadam's Delights</span><span class="pk">Web &amp; mobile app</span><span class="pu">In development</span></div></li>
+  </ul>
+  <div class="peek" aria-hidden="true">
+    <img alt="">
+    <div class="phone sawt"><div class="ph-top">Sawt Reader</div><div class="ph-ar">صوت</div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ph-line w80"></div><div class="ph-line w60"></div><div class="ph-play">▶</div></div>
+    <div class="phone delights"><div class="ph-top">Aadam's Delights</div><div class="ph-img"></div><div class="ph-title">Trending today</div><div class="ph-row"><b></b><span class="ph-line w70"></span></div><div class="ph-row"><b></b><span class="ph-line w50"></span></div></div>
+  </div>
+</section>
+
+<section class="product" id="product" data-shape="1" data-look=".5,-.05,.7">
+  <div class="sec-head">
+    <span class="tag">03 / Our product</span><span class="beta">In beta</span>
+    <h2 class="big"><span class="line"><span class="split">Oravond Capture</span></span></h2>
+  </div>
+  <div class="prod-grid">
+    <p class="prod-lead">Our first in-house product. Drop in a pile of invoices and receipts and get clean data back: supplier, dates, line items, totals and VAT, ready for Excel or your ERP. Files are deleted after processing.</p>
+    <div class="app-win" aria-label="Illustration of Oravond Capture reading invoices into a table">
+      <div class="aw-bar"><i></i><i></i><i></i><span>capture.oravond.com</span></div>
+      <div class="aw-body">
+        <div class="aw-docs">
+          <div class="doc d1"><b></b><s></s><s></s><s class="sh"></s><u>R 4 210.00</u></div>
+          <div class="doc d2"><b></b><s></s><s class="sh"></s><s></s><u>R 860.50</u></div>
+          <div class="doc d3"><b></b><s class="sh"></s><s></s><s></s><u>R 1 625.00</u></div>
+          <div class="scanline"></div>
+        </div>
+        <table class="aw-table">
+          <thead><tr><th>Supplier</th><th>Date</th><th>VAT</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Acme Supplies</td><td>02 Dec</td><td>549.13</td><td>4 210.00</td></tr>
+            <tr><td>Northline Fuel</td><td>05 Dec</td><td>112.24</td><td>860.50</td></tr>
+            <tr><td>Brightway Ltd</td><td>09 Dec</td><td>211.96</td><td>1 625.00</td></tr>
+          </tbody>
+        </table>
+        <div class="aw-foot"><span class="ok">3 of 3 read · VAT checked</span><span class="xl">Export to Excel ↓</span></div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step"><b>1</b><span>Upload, or send on WhatsApp</span></div>
+      <div class="step"><b>2</b><span>AI reads every line</span></div>
+      <div class="step"><b>3</b><span>Export to Excel, CSV or ERP</span></div>
+    </div>
+    <a class="pill solid magnet" href="https://wa.me/27835078601?text=Hi%2C%20I%27d%20like%20early%20access%20to%20Oravond%20Capture.">Join the beta</a>
+    <p class="prod-note">Now testing with early users. Features and pricing will be confirmed at launch.</p>
+  </div>
+</section>
+
+<section class="marquee" data-shape="2" data-look="0,0,.5" aria-hidden="true">
+  <div class="mq"><span>Websites ✦ Web apps ✦ Android ✦ Bespoke software ✦ Automation ✦ AI agents ✦&nbsp;</span><span>Websites ✦ Web apps ✦ Android ✦ Bespoke software ✦ Automation ✦ AI agents ✦&nbsp;</span></div>
+</section>
+
+<section class="process" id="process" data-shape="2" data-look="-.42,0,.6">
+  <div class="sec-head">
+    <span class="tag">04 / How we work</span>
+    <h2 class="big"><span class="line"><span class="split">From idea to live</span></span></h2>
+  </div>
+  <div class="steps4">
+    <div class="p4"><em>01</em><h3>Discover</h3><p>A short call to understand the problem, the people and what success looks like.</p></div>
+    <div class="p4"><em>02</em><h3>Design</h3><p>Clickable designs you can feel on your own phone before a line of code is written.</p></div>
+    <div class="p4"><em>03</em><h3>Build</h3><p>Weekly releases you can test. No black box, no surprises at the end.</p></div>
+    <div class="p4"><em>04</em><h3>Launch &amp; grow</h3><p>We host, monitor and keep improving it after go-live.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-shape="4" data-look=".45,.05,1">
+  <span class="tag">05 / Start a project</span>
+  <h2 class="mega">
+    <span class="line"><span class="split">Let's build</span></span>
+    <span class="line"><span class="split accent">something loud</span></span>
+  </h2>
+  <div class="cta-row">
+    <a class="orb magnet" href="https://wa.me/27835078601?text=Hi%20Oravond%2C%20I%27d%20like%20to%20talk%20about%20a%20project."><span>WhatsApp<br>us</span></a>
+    <div class="cta-side">
+      <a href="mailto:buyngain786@gmail.com?subject=Oravond%20project">buyngain786@gmail.com</a>
+      <a href="tel:+27835078601">+27 83 507 8601</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span id="yr">© Oravond</span>
+  <span>Oravond is a brand of Buy-N-Gain SA (Pty) Ltd</span>
+  <span>Created by Nomz</span>
+</footer>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
