@@ -240,7 +240,19 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .word .ch{display:inline-block;opacity:0;transform:translateY(40%)}
 
 /* caption that names what the particles show */
-.scene-cap{position:fixed;left:clamp(18px,4vw,48px);bottom:24px;z-index:3;display:flex;align-items:center;gap:10px;font:500 13px var(--ui);color:#c9c5bc;letter-spacing:.02em;pointer-events:none;transition:opacity .4s}
+.scene-cap{position:fixed;right:clamp(18px,4vw,48px);bottom:24px;z-index:3;display:flex;align-items:center;gap:10px;font:500 13px var(--ui);color:#c9c5bc;letter-spacing:.02em;pointer-events:none;transition:opacity .4s}
 .scene-cap i{width:22px;height:1.5px;background:var(--a)}
 .scene-cap.swap{opacity:0}
 @media(max-width:760px){.scene-cap{font-size:12px;bottom:16px}}
+
+.hero-lead{max-width:34em;margin:0 0 22px;font-size:clamp(16px,1.4vw,19px);color:#c9c5bc}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .mega{font-size:clamp(64px,13vw,220px)}
+.pk{font-size:14px}
+.prod-note a,.foot a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.brief{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:clamp(32px,5vh,56px)}
+.brief p{margin:0 8px 0 0;font:600 12px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.chip{font:500 15px var(--ui);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;min-height:42px;padding:0 18px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--a);border-color:var(--a);color:#0b0b0c}
+.chip:focus-visible{outline:3px solid var(--a);outline-offset:3px}

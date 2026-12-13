@@ -221,7 +221,7 @@
     document.querySelectorAll('main section:not(.hero) .line').forEach(line => {
       gsap.from(line.querySelectorAll('.ch'), { yPercent: 115, rotate: 6, duration: 1, stagger: .022, ease: 'expo.out', scrollTrigger: { trigger: line, start: 'top 88%' } });
     });
-    gsap.utils.toArray('.tag, .beta, .svc li, .plist li, .prod-lead, .step, .prod-grid .pill, .prod-note, .cta-row').forEach(el => {
+    gsap.utils.toArray('.tag, .beta, .svc li, .plist li, .prod-lead, .step, .prod-grid .pill, .prod-note, .brief, .cta-row').forEach(el => {
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
     /* manifesto words light up */
@@ -232,8 +232,6 @@
       gsap.from(el, { y: 60, opacity: 0, duration: 1, delay: i * .08, ease: 'power3.out', scrollTrigger: { trigger: '.steps4', start: 'top 85%' } });
     });
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
-    /* marquee */
-    gsap.to('.mq', { xPercent: -50, duration: 22, ease: 'none', repeat: -1 });
   }
 
   /* project index: floating preview follows the pointer */
@@ -256,6 +254,13 @@
     });
     document.querySelector('.orb').addEventListener('pointerenter', () => { S.burst = 1.2; });
   }
+
+  /* enquiry brief pre-fills WhatsApp */
+  const wa = document.getElementById('waBtn');
+  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === ch));
+    wa.href = 'https://wa.me/27835078601?text=' + encodeURIComponent(`Hi Oravond, I'd like to talk about ${ch.dataset.need}. Here's a bit about the project:`);
+  }));
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
