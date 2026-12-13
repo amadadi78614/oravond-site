@@ -494,7 +494,7 @@
       const msg = `Hi Oravond, here's my project blueprint:\n\n${title}\nMust do: ${S.feats.join(', ')}\nFor: ${S.who}\nTiming: ${S.when}\n${S.idea ? 'Idea: ' + S.idea + '\n' : ''}Your estimate: ${lo}–${hi} weeks`;
       stage.innerHTML = h;
       stage.querySelector('#bpWa').href = 'https://wa.me/27835078601?text=' + encodeURIComponent(msg);
-      stage.querySelector('#bpMail').href = 'mailto:buyngain786@gmail.com?subject=' + encodeURIComponent('Project blueprint: ' + title) + '&body=' + encodeURIComponent(msg);
+      stage.querySelector('#bpMail').href = 'mailto:hello@oravond.com?subject=' + encodeURIComponent('Project blueprint: ' + title) + '&body=' + encodeURIComponent(msg);
       stage.querySelector('#bpAgain').onclick = () => { Object.assign(S, { type: null, feats: [], idea: '', name: '' }); hist.length = 0; go(0, false); };
       const k = stage.querySelectorAll('[data-n]'); k.forEach(el => el.textContent = (+el.dataset.n).toLocaleString('en-ZA') + (el.dataset.s || ''));
       done(); return;
