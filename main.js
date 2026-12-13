@@ -260,7 +260,7 @@
 
   /* hero zoom-through: fly into the O, signature writes itself */
   if (!reduce) {
-    const ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=160%', scrub: .6 } });
+    const ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=160%', scrub: .6, refreshPriority: 2 } });
     ht.to('.hero .mega', { y: -80, opacity: 0, ease: 'power1.in', duration: .22 }, .1)
       .to('.hero .eyebrow, .hero-foot', { opacity: 0, y: -40, ease: 'power1.in', duration: .14 }, .08)
       .to(Z, { v: 1, ease: 'power2.in', duration: .62 }, 0)
@@ -436,4 +436,13 @@
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+/* services accordion with live demos */
+(() => {
+  const items = document.querySelectorAll('.svc > li');
+  const count = li => li.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n, s = el.dataset.s || ''; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString('en-ZA') + s; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const open = li => { if (li.classList.contains('on')) return; items.forEach(x => x.classList.remove('on')); li.classList.add('on'); count(li); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650); };
+  items.forEach(li => { li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button'); li.addEventListener('click', () => open(li)); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(li); } }); });
+  const first = document.querySelector('.svc > li.on'); if (first) count(first);
 })();
