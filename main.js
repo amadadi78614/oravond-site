@@ -182,12 +182,16 @@
       .to({}, { duration: .12 });
   }
 
+  /* caption names what the particles show */
+  const capEl = document.querySelector('.scene-cap'), capTx = capEl.querySelector('span');
+  function setCap(t) { if (!t || capTx.textContent === t) return; capEl.classList.add('swap'); setTimeout(() => { capTx.textContent = t; capEl.classList.remove('swap'); }, 300); }
+
   /* ---------- sections -> shapes ---------- */
   document.querySelectorAll('[data-shape]').forEach(sec => {
     const s = +sec.dataset.shape;
     ScrollTrigger.create({
       trigger: sec, start: 'top 55%', end: 'bottom 45%',
-      onToggle: self => { if (!self.isActive) return; S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .85 : L[2]; }
+      onToggle: self => { if (!self.isActive) return; setCap(sec.dataset.cap); S.target = s; const L = (sec.dataset.look || '0,0,1').split(',').map(Number); S.oxT = L[0]; S.oyT = L[1]; S.dimT = mobile ? L[2] * .85 : L[2]; }
     });
   });
 
@@ -221,7 +225,7 @@
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
     /* manifesto words light up */
-    gsap.to('.scrub-words .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 70%', end: 'bottom 70%', scrub: true } });
+    gsap.to('.scrub-words .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 80%', end: 'bottom 60%', scrub: true } });
     /* process lines fill in sequence */
     gsap.utils.toArray('.p4').forEach((el, i) => {
       gsap.fromTo(el, { '--fill': '0%' }, { '--fill': '100%', ease: 'none', scrollTrigger: { trigger: '.steps4', start: `top ${80 - i * 8}%`, end: `top ${55 - i * 8}%`, scrub: true } });
