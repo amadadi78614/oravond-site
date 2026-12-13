@@ -251,7 +251,7 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (!reduce && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ lerp: .14, wheelMultiplier: 1.1, smoothWheel: true });
+    lenis = new Lenis({ lerp: .14, wheelMultiplier: 1.1, smoothWheel: true }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     lenis.stop();
@@ -429,7 +429,10 @@
 (() => {
   const items = document.querySelectorAll('.svc > li');
   const count = li => li.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n, s = el.dataset.s || ''; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))).toLocaleString('en-ZA') + s; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
-  const open = li => { if (li.classList.contains('on')) { li.classList.remove('on'); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); return; } items.forEach(x => x.classList.remove('on')); li.classList.add('on'); count(li); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650); };
+  const open = li => { if (li.classList.contains('on')) { li.classList.remove('on'); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); return; } const y0 = li.getBoundingClientRect().top; items.forEach(x => x.classList.remove('on')); li.classList.add('on'); count(li);
+    const y1 = li.getBoundingClientRect().top, L = window.__lenis, dest = scrollY + y1 - 96;
+    if (Math.abs(y1 - y0) > 2) { if (L) L.scrollTo(scrollY + (y1 - y0), { immediate: true, force: true }); else scrollTo(0, scrollY + (y1 - y0)); }
+    requestAnimationFrame(() => { if (L) L.scrollTo(dest, { duration: .7, force: true }); else scrollTo({ top: dest, behavior: 'smooth' }); }); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650); };
   items.forEach(li => { li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button'); li.addEventListener('click', () => open(li)); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(li); } }); });
   const setW = () => document.querySelectorAll('.gsite').forEach(g => g.style.setProperty('--w', g.clientWidth - 24 + 'px')); setW(); addEventListener('resize', setW); items.forEach(li => li.addEventListener('click', () => setTimeout(setW, 50)));
   const first = document.querySelector('.svc > li.on'); if (first) count(first);
