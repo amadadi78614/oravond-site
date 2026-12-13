@@ -32,7 +32,7 @@
   const S = { sc: mobile ? .8 : 1, scT: mobile ? .8 : 1, morph: 0, target: 0, dim: mobile ? .75 : 1, dimT: mobile ? .75 : 1, ox: .38, oy: .12, oxT: .38, oyT: .12, mx: 0, my: 0, mxT: 0, myT: 0, burst: 0 };
 
   function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
-  const R = rnd(7);
+  const R = rnd(7); let NODES = null;
   const g = () => (R() + R() + R() - 1.5) / 1.5; // soft gaussian-ish
 
   function shapes() {
@@ -87,34 +87,14 @@
         const arm = Math.floor(R() * 3), r = Math.pow(R(), .6) * 1.8, a = arm * 2.094 + r * 2.4 + g() * .35;
         A[4][k] = Math.cos(a) * r; A[4][k + 1] = g() * .07 * (2 - r); A[4][k + 2] = Math.sin(a) * r;
       }
-      // 5: robot "Ora" (flag 1 = waving arm, 2 = glowing parts)
+      // 5: AI core: neural sphere of nodes + links + two orbit rings (no glow flags)
       {
-        const q = R(); let x, y, z, f = 0;
-        const box = (cx, cy, cz, w, h, d) => { // point on box surface
-          const face = Math.floor(R() * 6), u = R() - .5, v = R() - .5;
-          const P = [[u * w, v * h, d / 2], [u * w, v * h, -d / 2], [w / 2, u * h, v * d], [-w / 2, u * h, v * d], [u * w, h / 2, v * d], [u * w, -h / 2, v * d]][face];
-          return [cx + P[0], cy + P[1], cz + P[2], face];
-        };
-        if (q < .38) { // head with dark visor
-          let b; do { b = box(0, .55, 0, 1.15, .82, .72); } while (b[3] === 0 && Math.abs(b[0]) < .45 && b[1] > .36 && b[1] < .74 && R() < .93);
-          [x, y, z] = b;
-        } else if (q < .48) { // eyes
-          const s = R() < .5 ? -1 : 1, a = R() * 6.283, r = .095 * Math.sqrt(R());
-          x = s * .2 + Math.cos(a) * r; y = .57 + Math.sin(a) * r * 1.3; z = .37; f = 2;
-        } else if (q < .52) { // antenna stalk
-          x = g() * .012; y = .96 + R() * .26; z = 0;
-        } else if (q < .56) { // antenna ball
-          const u = R() * 6.283, v = Math.acos(2 * R() - 1), r = .085;
-          x = r * Math.sin(v) * Math.cos(u); y = 1.3 + r * Math.cos(v); z = r * Math.sin(v) * Math.sin(u); f = 2;
-        } else if (q < .78) { // body + chest light
-          if (R() < .12) { const a = R() * 6.283, r = .07 * Math.sqrt(R()); x = Math.cos(a) * r; y = -.2 + Math.sin(a) * r; z = .27; f = 2; }
-          else { [x, y, z] = box(0, -.3, 0, .82, .7, .52); }
-        } else if (q < .89) { // left arm hanging
-          const t = R(); x = -.58 + g() * .05; y = .0 - t * .55; z = g() * .05;
-        } else { // right arm raised (waves)
-          const t = R(); x = .55 + t * .5 + g() * .05; y = .02 + t * .34; z = g() * .05; f = 1;
-        }
-        A[5][k] = x; A[5][k + 1] = y - .05; A[5][k + 2] = z; fl[i] = f;
+        if (!NODES) { NODES = []; const M = 140; for (let j = 0; j < M; j++) { const yy = 1 - 2 * (j + .5) / M, rr2 = Math.sqrt(1 - yy * yy), th = j * 2.39996; NODES.push([Math.cos(th) * rr2 * .82, yy * .82, Math.sin(th) * rr2 * .82]); } }
+        const q = R(); let x, y, z;
+        if (q < .45) { const n = NODES[Math.floor(R() * NODES.length)]; x = n[0] + g() * .018; y = n[1] + g() * .018; z = n[2] + g() * .018; }
+        else if (q < .75) { const j = Math.floor(R() * NODES.length), n = NODES[j], m = NODES[(j + (R() < .5 ? 1 : 21)) % NODES.length], t = R(); x = n[0] + (m[0] - n[0]) * t; y = n[1] + (m[1] - n[1]) * t; z = n[2] + (m[2] - n[2]) * t; }
+        else { const ring = R() < .5 ? 0 : 1, a = R() * 6.283, r = 1.18 + g() * .01, tl = ring ? .5 : -.35; const cx = Math.cos(a) * r, cz = Math.sin(a) * r; x = cx; y = cz * Math.sin(tl); z = cz * Math.cos(tl); }
+        A[5][k] = x; A[5][k + 1] = y; A[5][k + 2] = z; fl[i] = 0;
       }
     }
     return { A, rr, fl };
@@ -142,7 +122,7 @@
       p += .025 * vec3(sin(t*.9 + aR*40.), cos(t*.7 + aR*33.), sin(t*.8 + aR*27.));
       p += uBurst * normalize(p + .001) * (.4 + aR);
       float keep = 1. - uZoom;
-      float face = 1. - w5;
+      float face = 1.;
       p *= 1. + w5 * .15;
       p = ry(((t*.08 + uScroll*3.6) * face + uMouse.x*.45) * keep) * rx(((.25 + sin(uScroll*6.28)*.15) * face + uMouse.y*.25) * keep) * p;
       float z = p.z - 4.2 + uZoom*4.9;
