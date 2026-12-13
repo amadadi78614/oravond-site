@@ -3,6 +3,8 @@
   const mobile = matchMedia('(max-width: 800px)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   gsap.registerPlugin(ScrollTrigger);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
   document.getElementById('yr').textContent = '© ' + new Date().getFullYear() + ' Oravond';
 
   /* ---------- split text ---------- */
@@ -171,8 +173,8 @@
   /* hero zoom-through: fly into the O, signature writes itself */
   if (!reduce) {
     const ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=160%', scrub: .6 } });
-    ht.to('.hero .mega', { scale: 1.7, opacity: 0, filter: 'blur(10px)', ease: 'power2.in', duration: .32 }, 0)
-      .to('.hero .eyebrow, .hero-foot', { opacity: 0, y: -40, ease: 'power1.in', duration: .16 }, 0)
+    ht.to('.hero .mega', { y: -80, opacity: 0, ease: 'power1.in', duration: .22 }, .1)
+      .to('.hero .eyebrow, .hero-foot', { opacity: 0, y: -40, ease: 'power1.in', duration: .14 }, .08)
       .to(Z, { v: 1, ease: 'power2.in', duration: .62 }, 0)
       .to('.sig-wrap', { opacity: 1, duration: .06 }, .4)
       .to('.mark .ring', { strokeDashoffset: 0, ease: 'none', duration: .22 }, .42)
