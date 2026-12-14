@@ -276,6 +276,9 @@
   /* caption names what the particles show */
   const capEl = document.querySelector('.scene-cap'), capTx = capEl.querySelector('span');
   function setCap(t) { if (!t || capTx.textContent === t) return; capEl.classList.add('swap'); setTimeout(() => { capTx.textContent = t; capEl.classList.remove('swap'); }, 300); }
+  /* step aside when the footer is on screen, so it never covers the footer text */
+  const footEl = document.querySelector('.foot');
+  if (footEl) new IntersectionObserver(([e]) => capEl.classList.toggle('off', e.isIntersecting)).observe(footEl);
 
   /* ---------- sections -> shapes ---------- */
   document.querySelectorAll('[data-shape]').forEach(sec => {
