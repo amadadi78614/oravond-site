@@ -50,7 +50,17 @@ td[contenteditable]{outline:none;border-radius:6px}td[contenteditable]:focus{bac
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 td.f{color:var(--mut);max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .st{font:600 11px var(--ui);padding:3px 9px;border-radius:12px;display:inline-block}
-.st.high{background:rgba(127,212,155,.14);color:var(--ok)}.st.check{background:rgba(245,196,81,.14);color:var(--warn)}.st.low{background:rgba(255,107,107,.14);color:var(--bad)}
+.st.ready,.st.accepted{background:rgba(127,212,155,.14);color:var(--ok)}.st.review{background:rgba(245,196,81,.14);color:var(--warn)}.st.exception,.st.failed{background:rgba(255,107,107,.16);color:var(--bad)}
+td.e{box-shadow:inset 0 -2px 0 var(--bad);color:#ffd2d2}td.w{box-shadow:inset 0 -2px 0 var(--warn)}
+td.s{white-space:normal;min-width:240px}
+.iss{list-style:none;margin:6px 0 0;padding:0;font-size:12px;line-height:1.35}.iss li{margin:3px 0;padding-left:12px;position:relative}
+.iss li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%}
+.iss li.error{color:#ffb4b4}.iss li.error::before{background:var(--bad)}.iss li.warning{color:#f3d58a}.iss li.warning::before{background:var(--warn)}
+.acc{all:unset;cursor:pointer;margin-top:6px;display:inline-block;font:600 12px var(--ui);padding:5px 10px;border-radius:14px;border:1px solid var(--warn);color:var(--warn)}.acc:hover{background:rgba(245,196,81,.12)}
+.acc:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.totals{padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px}.totals b{color:var(--ink);font-weight:600}
+.tol{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--ui);color:var(--mut)}.tol select{background:#18181b;color:var(--ink);border:1px solid #3a3a40;border-radius:8px;padding:6px 8px;font:500 13px var(--ui)}
+.kpi.ok strong{color:var(--ok)}
 tr.new td{animation:rowin .5s}
 @keyframes rowin{from{background:rgba(255,91,31,.18)}}
 .empty{display:grid;place-items:center;height:100%;color:var(--mut);text-align:center;padding:30px}
@@ -65,7 +75,7 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
   tr{border-bottom:1px solid var(--line);padding:10px 4px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
   td{border:0;padding:3px 6px;white-space:normal}
   td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-  td.n{text-align:left}td.f{grid-column:1/-1;max-width:none}
+  td.n{text-align:left}td.f,td.s{grid-column:1/-1;max-width:none;min-width:0}
 }
 </style>
 </head>
@@ -76,115 +86,42 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
   <div class="priv" title="Your invoices are read inside this browser tab. Nothing is uploaded or stored."><i></i><span>Processed on your device. Nothing uploaded.</span></div>
 </header>
 <main>
-  <div class="hello"><h1 id="greet">Good day. <b>Drop your invoices.</b></h1><p>PDF invoices in, supplier, invoice number, date, VAT and totals out. Check anything flagged, then export to Excel.</p></div>
+  <div class="hello"><h1 id="greet">Good day. <b>Drop your invoices.</b></h1><p>PDF invoices in; supplier, invoice number, dates, VAT and totals out. Every row is checked: fix or accept anything flagged, then export.</p></div>
   <div class="top">
     <label class="drop" id="drop">
       <svg viewBox="0 0 48 48"><path d="M14 6h14l10 10v26H14z"/><path d="M28 6v10h10"/><path d="M26 36V22m-6 6 6-6 6 6"/></svg>
-      <div><b>Drop PDF invoices here, or tap to choose</b><small>Batches of 100+ work. Text-based PDFs today; scanned images are flagged.</small></div>
-      <input type="file" id="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDF invoices">
+      <div><b>Drop PDF invoices here, or tap to choose</b><small>Text-based PDF invoices and credit notes, up to 50 MB each. Scanned images are flagged, not read.</small></div>
+      <input type="file" id="file" multiple aria-label="Choose PDF invoices">
     </label>
     <div class="side">
-      <div class="kpi"><small>Invoices read</small><strong id="kN">0</strong></div>
-      <div class="kpi"><small>Total value</small><strong id="kT">0.00</strong></div>
-      <div class="kpi warn"><small>Need a check</small><strong id="kC">0</strong></div>
+      <div class="kpi"><small>Files read</small><strong id="kN">0</strong></div>
+      <div class="kpi ok"><small>Ready to export</small><strong id="kR">0</strong></div>
+      <div class="kpi warn"><small>Need attention</small><strong id="kC">0</strong></div>
       <div class="bar" id="bar"><i></i></div>
     </div>
   </div>
   <section class="panel">
     <div class="tools">
-      <span class="t" id="status">No invoices yet</span>
+      <span class="t" id="status" role="status" aria-live="polite">No invoices yet</span>
+      <label class="tol" title="Largest rounding difference allowed between subtotal plus VAT and the total">Rounding allowed
+        <select id="tol"><option value="0">0.00</option><option value="0.01">0.01</option><option value="0.02" selected>0.02</option><option value="0.05">0.05</option><option value="1">1.00</option></select></label>
       <button class="btn" id="sample" type="button">Try 4 sample invoices</button>
       <button class="btn" id="clear" type="button" disabled>Clear</button>
       <button class="btn" id="csv" type="button" disabled>CSV</button>
       <button class="btn solid" id="xlsx" type="button" disabled>Export to Excel</button>
     </div>
+    <div class="totals" id="totals" hidden></div>
     <div class="wrap" id="wrap">
       <div class="empty" id="empty"><div><b>Nothing here yet</b>Drop a batch of invoices above, or try the samples.<br>Click any cell to correct it before you export.</div></div>
-      <table id="tbl" hidden><thead><tr><th>File</th><th>Supplier</th><th>Supplier VAT no</th><th>Invoice no</th><th>Invoice date</th><th>Due date</th><th>Currency</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+      <table id="tbl" hidden><thead><tr><th scope="col">File</th><th scope="col">Type</th><th scope="col">Supplier</th><th scope="col">Supplier VAT no</th><th scope="col">Invoice no</th><th scope="col">Invoice date</th><th scope="col">Due date</th><th scope="col">Currency</th><th scope="col">Subtotal</th><th scope="col">VAT</th><th scope="col">Total</th><th scope="col">Status and checks</th></tr></thead><tbody id="rows"></tbody></table>
     </div>
   </section>
 </main>
-<footer><span>Oravond Capture is in beta. Always check flagged rows before posting to your books.</span><span><a href="privacy.html">Privacy</a> · <a href="index.html#contact">Feedback</a></span></footer>
+<footer><span>Oravond Capture is in beta. Checks cover arithmetic, missing fields, dates, duplicates and VAT reasonableness; they do not confirm tax compliance or approval for payment.</span><span><a href="privacy.html">Privacy</a> · <a href="index.html#contact">Feedback</a></span></footer>
 
 <script src="xlsx.full.min.js"></script>
 <script src="extract.js"></script>
-<script type="module">
-import * as pdfjs from './pdf.min.mjs';
-pdfjs.GlobalWorkerOptions.workerSrc = './pdf.worker.min.mjs';
-const X = window.OravondExtract;
-const $ = id => document.getElementById(id);
-const COLS = [['file','File','f'],['supplier','Supplier'],['supplier_vat_no','Supplier VAT no'],['invoice_no','Invoice no'],['invoice_date','Invoice date'],['due_date','Due date'],['currency','Currency'],['subtotal','Subtotal','n'],['vat','VAT','n'],['total','Total','n']];
-const rows = [];
-const h = new Date().getHours();
-$('greet').innerHTML = (h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.') + ' <b>Drop your invoices.</b>';
-
-const fmt = v => v == null || v === '' ? '' : Number(v).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-function refresh() {
-  const n = rows.length, chk = rows.filter(r => r.confidence !== 'high').length, by = {};
-  rows.forEach(r => { const c = r.currency || 'ZAR'; by[c] = (by[c] || 0) + (+r.total || 0); });
-  const SYM = { ZAR: 'R', USD: '$', GBP: '£', EUR: '€' };
-  $('kN').textContent = n; $('kC').textContent = chk;
-  $('kT').textContent = Object.keys(by).length ? Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, v]) => (SYM[c] || c + ' ') + fmt(v)).join(' + ') : '0.00';
-  $('empty').hidden = n > 0; $('tbl').hidden = n === 0;
-  ['clear', 'csv', 'xlsx'].forEach(id => $(id).disabled = n === 0);
-}
-function addRow(r) {
-  rows.push(r);
-  const tr = document.createElement('tr'); tr.className = 'new';
-  COLS.forEach(([k, label, cls]) => {
-    const td = document.createElement('td'); td.dataset.l = label; if (cls) td.className = cls;
-    td.textContent = cls === 'n' ? fmt(r[k]) : (r[k] || '');
-    if (k !== 'file') { td.contentEditable = 'true'; td.addEventListener('blur', () => { r[k] = cls === 'n' ? X.num(td.textContent) : td.textContent.trim(); if (cls === 'n') td.textContent = fmt(r[k]); refresh(); }); }
-    tr.appendChild(td);
-  });
-  const st = document.createElement('td'); st.dataset.l = 'Status';
-  st.innerHTML = `<span class="st ${r.confidence}" title="${(r.notes || []).join('; ')}">${r.confidence === 'high' ? 'Ready' : r.confidence === 'check' ? 'Check' : 'Low'}</span>`;
-  tr.appendChild(st); $('rows').appendChild(tr);
-}
-async function processFiles(list) {
-  const files = [...list].filter(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name));
-  if (!files.length) return;
-  const bar = $('bar'), t0 = performance.now(); bar.style.display = 'block';
-  for (let i = 0; i < files.length; i++) {
-    $('status').textContent = `Reading ${i + 1} of ${files.length}…`;
-    bar.firstElementChild.style.width = ((i) / files.length * 100) + '%';
-    let rec;
-    try {
-      const pdf = await pdfjs.getDocument({ data: new Uint8Array(await files[i].arrayBuffer()) }).promise;
-      rec = await X.extractPdf(pdf); pdf.destroy();
-    } catch (e) { rec = { confidence: 'low', notes: ['Could not open this PDF'] }; }
-    rec.file = files[i].name; addRow(rec); refresh();
-  }
-  bar.firstElementChild.style.width = '100%';
-  const secs = ((performance.now() - t0) / 1000).toFixed(1);
-  $('status').textContent = `${files.length} invoice${files.length > 1 ? 's' : ''} read in ${secs}s. Click a cell to correct it.`;
-  setTimeout(() => bar.style.display = 'none', 800);
-}
-const drop = $('drop');
-['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', ev => processFiles(ev.dataTransfer.files));
-$('file').addEventListener('change', ev => { processFiles(ev.target.files); ev.target.value = ''; });
-$('sample').addEventListener('click', async () => {
-  const names = ['sample-acme.pdf', 'sample-northline.pdf', 'sample-brightspark.pdf', 'sample-pixel.pdf'];
-  const files = await Promise.all(names.map(async n => new File([await (await fetch(n)).blob()], n, { type: 'application/pdf' })));
-  processFiles(files);
-});
-$('clear').addEventListener('click', () => { rows.length = 0; $('rows').innerHTML = ''; $('status').textContent = 'No invoices yet'; refresh(); });
-const table = () => rows.map(r => Object.fromEntries([...COLS.map(([k, l]) => [l, r[k] ?? '']), ['Status', r.confidence === 'high' ? 'Ready' : 'Check'], ['Notes', (r.notes || []).join('; ')]]));
-const stamp = () => new Date().toISOString().slice(0, 10);
-$('xlsx').addEventListener('click', () => {
-  const ws = XLSX.utils.json_to_sheet(table());
-  ws['!cols'] = [28, 30, 16, 16, 12, 12, 9, 12, 12, 12, 9, 34].map(w => ({ wch: w }));
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Invoices');
-  XLSX.writeFile(wb, `Oravond Capture ${stamp()}.xlsx`);
-});
-$('csv').addEventListener('click', () => {
-  const ws = XLSX.utils.json_to_sheet(table());
-  const blob = new Blob([XLSX.utils.sheet_to_csv(ws)], { type: 'text/csv' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Oravond Capture ${stamp()}.csv`; a.click();
-});
-refresh();
-</script>
+<script src="validate.js"></script>
+<script type="module" src="capture-app.js"></script>
 </body>
 </html>

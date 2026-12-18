@@ -33,7 +33,7 @@
   function amountsIn(line) { return (line.match(AMT) || []).map(num).filter(v => v !== null); }
   function currencyOf(text) {
     if (/£|GBP/.test(text)) return 'GBP'; if (/€|EUR/.test(text)) return 'EUR';
-    if (/US\$|USD|\$\s?\d/.test(text)) return 'USD'; if (/\bR\s?\d|ZAR/.test(text)) return 'ZAR'; return '';
+    if (/US\$|USD|\$\s?\d/.test(text)) return 'USD'; if (/\bR\s?-?\s?\d|ZAR/.test(text)) return 'ZAR'; return '';
   }
   function toISO(d) {
     if (!d) return '';
@@ -69,8 +69,10 @@
 
   function extractFromLines(lines) {
     const all = lines.map(l => l.text).join('\n');
-    const r = { supplier: '', supplier_vat_no: '', invoice_no: '', invoice_date: '', due_date: '', currency: '', subtotal: null, vat: null, total: null, confidence: 'high', notes: [] };
-    if (all.replace(/\s/g, '').length < 20) { r.confidence = 'low'; r.notes.push('Scanned image: no text layer'); return r; }
+    const r = { doc_type: 'invoice', supplier: '', supplier_vat_no: '', invoice_no: '', invoice_date: '', due_date: '', currency: '', subtotal: null, vat: null, total: null, confidence: 'high', notes: [] };
+    if (all.replace(/\s/g, '').length < 20) { r.confidence = 'low'; r.readError = 'Scanned image with no text layer: OCR is not available yet, so enter it manually or use a text-based PDF'; r.notes.push('Scanned image: no text layer'); return r; }
+    if (/credit\s*note/i.test(all)) r.doc_type = 'credit_note';
+    r.multiTotals = (all.match(/\b(grand\s*total|amount\s*due|balance\s*due)\b/gi) || []).length > 1 && new Set(lines.filter(l => /\b(grand\s*total|amount\s*due|balance\s*due)\b/i.test(l.text)).map(l => amountsIn(l.text).pop())).size > 1;
 
     // supplier: largest text near the top that isn't a document title or the customer
     const TITLE = /^(tax\s*invoice|invoice|statement|quotation|quote|credit\s*note|receipt|page\s*\d.*)$/i;
@@ -81,7 +83,7 @@
     if (sup) r.supplier = sup.text.split('  ')[0].replace(/\s*(tax\s*)?invoice.*$/i, '').trim();
 
     r.supplier_vat_no = valueAfter(lines, /VAT\s*(?:reg(?:istration)?\.?)?\s*(?:no|number|#)?\.?\s*:?/i, /[A-Z]{0,2}\s?\d[\d ]{7,12}\d/).replace(/\s/g, '');
-    r.invoice_no = valueAfter(lines, /(?:tax\s+)?invoice\s*(?:no|number|num|#)\.?\s*:?|inv\s*(?:no|#)\.?\s*:?|document\s*(?:no|number)\.?\s*:?/i, /[A-Z0-9][A-Z0-9\-\/.]{1,24}/i);
+    r.invoice_no = valueAfter(lines, /(?:tax\s+)?invoice\s*(?:no|number|num|#)\.?\s*:?|inv\s*(?:no|#)\.?\s*:?|credit\s*note\s*(?:no|number|#)\.?\s*:?|document\s*(?:no|number)\.?\s*:?/i, /[A-Z0-9][A-Z0-9\-\/.]{1,24}/i);
     if (!r.invoice_no) { const m = all.match(/\b(INV[-\/]?\d{3,})\b/i); if (m) r.invoice_no = m[1]; }
     r.invoice_date = toISO(valueAfter(lines, /(?:invoice|tax\s+invoice|document)?\s*date\s*:?/i, DATE_RE)) || toISO((all.match(DATE_RE) || [''])[0]);
     r.due_date = toISO(valueAfter(lines, /due\s*date|payment\s*due/i, DATE_RE));
