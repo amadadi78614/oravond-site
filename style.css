@@ -602,3 +602,25 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .svc-t{all:unset;cursor:pointer;display:block}.svc-t:focus-visible{outline:2px solid var(--a);outline-offset:6px;border-radius:4px}
 .svc li{cursor:pointer}
 .pl-lab{display:block;font:500 13px var(--ui);color:var(--mut);margin:12px 0 6px}
+/* work showcase: tabs, prev/next, minimise */
+.jb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:0 0 clamp(14px,3vh,28px)}
+.jb-tabs{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.jb-tab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid var(--line);font:600 14px var(--ui);color:#c9c5bc;transition:border-color .2s,background .2s,color .2s}
+.jb-tab span{font-size:11px;color:var(--mut);letter-spacing:.08em}
+.jb-tab:hover{border-color:var(--a);color:var(--ink)}
+.jb-tab[aria-selected="true"]{background:var(--a);border-color:var(--a);color:#0b0b0c}
+.jb-tab[aria-selected="true"] span{color:#0b0b0c}
+.jb-collapsed .jb-tab[aria-selected="true"]{background:none;border-color:var(--line);color:#c9c5bc}
+.jb-collapsed .jb-tab[aria-selected="true"] span{color:var(--mut)}
+.jb-ctl{display:flex;gap:8px;align-items:center}
+.jb-btn{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+.jb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jb-btn:hover{border-color:var(--a)}
+.jb-min{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid var(--line);font:600 14px var(--ui);color:var(--ink)}
+.jb-min:hover{border-color:var(--a)}
+.jb-tab:focus-visible,.jb-btn:focus-visible,.jb-min:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.jb-collapsed .jb-pin{min-height:0;padding-bottom:clamp(30px,6vh,60px)}
+@media(max-width:800px){.jb-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(18px,4vw,48px));padding-inline:clamp(18px,4vw,48px)}.jb-tabs::-webkit-scrollbar{display:none}.jb-tab{flex:none}.jb-btn{display:none}.jb-nav{gap:10px}}
+.jb-track[hidden]{display:none!important}
+.jb-btn[hidden]{display:none!important}
+@media(max-width:800px){.jb-tabs{flex:1 1 100%}.jb-ctl{margin-left:auto}}

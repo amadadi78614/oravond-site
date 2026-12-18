@@ -323,33 +323,69 @@
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
   }
 
-  /* jumbotron: one project per "channel", scroll changes channel */
-  const slides = [...document.querySelectorAll('.jb-slide')], dots = [...document.querySelectorAll('.jb-dots i')];
+  /* work showcase: project tabs, prev/next, minimise. No forced scroll-jacking. */
+  const slides = [...document.querySelectorAll('.jb-slide')];
+  const track = document.querySelector('.jb-track'), dotsOld = document.querySelector('.jb-dots');
   let cur = -1;
-  function setSlide(n) {
-    if (n === cur) return; cur = n;
-    slides.forEach((s, i) => s.classList.toggle('on', i === n));
-    dots.forEach((d, i) => d.classList.toggle('on', i === n));
-    const scr = slides[n] && slides[n].querySelector('.jb-screen');
-    if (scr) { scr.classList.remove('switching'); void scr.offsetWidth; scr.classList.add('switching'); setTimeout(() => scr.classList.remove('switching'), 520); }
+  const nav = document.createElement('div'); nav.className = 'jb-nav';
+  const tabs = document.createElement('div'); tabs.className = 'jb-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Projects');
+  const btns = slides.map((sl, i) => {
+    sl.id = sl.id || 'work-' + (i + 1); sl.setAttribute('role', 'tabpanel');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'jb-tab'; b.id = 'work-tab-' + (i + 1);
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', sl.id);
+    b.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '</span>' + sl.querySelector('h3').textContent;
+    sl.setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => { if (track.hidden) setMin(false); setSlide(i, true); });
+    tabs.appendChild(b); return b;
+  });
+  tabs.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
+    e.preventDefault(); const n = (cur + k + slides.length) % slides.length; setSlide(n, true); btns[n].focus();
+  });
+  const ctl = document.createElement('div'); ctl.className = 'jb-ctl';
+  const mk = (label, svg) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'jb-btn'; b.setAttribute('aria-label', label); b.innerHTML = svg; ctl.appendChild(b); return b; };
+  const prev = mk('Previous project', '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>');
+  const next = mk('Next project', '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>');
+  const min = document.createElement('button'); min.type = 'button'; min.className = 'jb-min'; min.setAttribute('aria-controls', track.id = 'work-track'); ctl.appendChild(min);
+  prev.addEventListener('click', () => setSlide((cur - 1 + slides.length) % slides.length, true));
+  next.addEventListener('click', () => setSlide((cur + 1) % slides.length, true));
+  nav.append(tabs, ctl);
+  document.querySelector('.work .sec-head').after(nav);
+  if (dotsOld) dotsOld.remove();
+
+  function setMin(on) {
+    track.hidden = on; document.querySelector('.work').classList.toggle('jb-collapsed', on);
+    min.textContent = on ? 'Show projects' : 'Minimise'; min.setAttribute('aria-expanded', String(!on));
+    prev.hidden = next.hidden = on;
+    try { sessionStorage.setItem('ov-work-min', on ? '1' : '0'); } catch (e) {}
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
+  }
+  min.addEventListener('click', () => setMin(!track.hidden));
+
+  function setSlide(n, user) {
+    if (n === cur && !user) return;
+    const changed = n !== cur; cur = n;
+    slides.forEach((s, i) => { s.classList.toggle('on', i === n); s.toggleAttribute('inert', !mobile && i !== n); });
+    btns.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; });
+    if (mobile || reduce) { if (user) slides[n].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'start' }); }
+    else if (changed) {
+      const scr = slides[n].querySelector('.jb-screen');
+      if (scr) { scr.classList.remove('switching'); void scr.offsetWidth; scr.classList.add('switching'); setTimeout(() => scr.classList.remove('switching'), 520); }
+    }
     S.burst = .5;
   }
   if (!mobile && !reduce) {
-    ScrollTrigger.create({
-      trigger: '.work', pin: '.jb-pin', start: 'top top', end: () => '+=' + innerHeight * 3.6, refreshPriority: 1,
-      onUpdate: self => setSlide(Math.min(slides.length - 1, Math.floor(self.progress * slides.length * .999)))
-    });
-    setSlide(0);
-    ScrollTrigger.sort(); ScrollTrigger.refresh();
     document.querySelectorAll('.jb-stage').forEach(st => {
       st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); st.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); st.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
       st.addEventListener('pointerleave', () => { st.style.setProperty('--mx', 0); st.style.setProperty('--my', 0); });
     });
   } else {
-    const tr = document.querySelector('.jb-track');
     slides.forEach(s => s.classList.add('on'));
-    tr.addEventListener('scroll', () => { const n = Math.round(tr.scrollLeft / (slides[0].offsetWidth + 16)); dots.forEach((d, i) => d.classList.toggle('on', i === n)); }, { passive: true });
+    track.addEventListener('scroll', () => { const n = Math.round(track.scrollLeft / (slides[0].offsetWidth + 16)); if (n !== cur && slides[n]) { cur = n; btns.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; }); } }, { passive: true });
   }
+  setSlide(0);
+  let startMin = false; try { startMin = sessionStorage.getItem('ov-work-min') === '1'; } catch (e) {}
+  setMin(startMin);
 
   /* cursor + magnetic */
   if (finePointer && !reduce) {
