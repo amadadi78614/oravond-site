@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oravond Capture · Invoices to Excel in seconds</title>
-<meta name="description" content="Drop a batch of PDF invoices and get supplier, invoice number, date, VAT and totals in Excel or CSV. Processed on your device, nothing uploaded.">
+<meta name="description" content="Drop a batch of text-based PDF invoices and get supplier, invoice number, dates, VAT and totals in Excel or CSV. Every row is checked. Read in your browser, nothing uploaded.">
+<link rel="canonical" href="https://oravond.com/capture.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Oravond Capture","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://oravond.com/capture.html","description":"Reads text-based PDF invoices and credit notes in the browser, checks arithmetic, missing fields, dates, duplicates and VAT, and exports to Excel or CSV. Beta.","offers":{"@type":"Offer","price":"0","priceCurrency":"ZAR","description":"Free during the beta"},"publisher":{"@type":"Organization","name":"Oravond","url":"https://oravond.com/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%23f1efe9' stroke-width='5'/%3E%3Ccircle cx='31.5' cy='8.5' r='4.5' fill='%23ff5b1f'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Anton;src:url(anton-latin-400-normal.woff2) format('woff2');font-display:swap}
@@ -120,8 +122,8 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 <footer><span>Oravond Capture is in beta. Checks cover arithmetic, missing fields, dates, duplicates and VAT reasonableness; they do not confirm tax compliance or approval for payment.</span><span><a href="privacy.html">Privacy</a> · <a href="index.html#contact">Feedback</a></span></footer>
 
 <script src="xlsx.full.min.js"></script>
-<script src="extract.js"></script>
-<script src="validate.js"></script>
-<script type="module" src="capture-app.js"></script>
+<script src="extract.js?v=2"></script>
+<script src="validate.js?v=1"></script>
+<script type="module" src="capture-app.js?v=1"></script>
 </body>
 </html>

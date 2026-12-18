@@ -436,7 +436,15 @@
     const y1 = li.getBoundingClientRect().top, L = window.__lenis, dest = scrollY + y1 - 96;
     if (Math.abs(y1 - y0) > 2) { if (L) L.scrollTo(scrollY + (y1 - y0), { immediate: true, force: true }); else scrollTo(0, scrollY + (y1 - y0)); }
     requestAnimationFrame(() => { if (L) L.scrollTo(dest, { duration: .7, force: true }); else scrollTo({ top: dest, behavior: 'smooth' }); }); if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 650); };
-  items.forEach(li => { li.setAttribute('tabindex', '0'); li.setAttribute('role', 'button'); li.addEventListener('click', () => open(li)); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(li); } }); });
+  /* each heading becomes a real disclosure button; the row stays clickable for mouse users */
+  const sync = () => items.forEach(x => { const b = x.querySelector('.svc-t'); if (b) b.setAttribute('aria-expanded', x.classList.contains('on') ? 'true' : 'false'); });
+  items.forEach((li, i) => {
+    const h = li.querySelector('h3'), demo = li.querySelector('.demo');
+    if (demo && !demo.id) demo.id = 'svc-demo-' + (i + 1);
+    if (h && !h.querySelector('.svc-t')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'svc-t'; b.innerHTML = h.innerHTML; if (demo) b.setAttribute('aria-controls', demo.id); h.textContent = ''; h.appendChild(b); }
+    li.addEventListener('click', e => { if (e.target.closest('a, input, select, textarea') || (e.target.closest('.demo') && li.classList.contains('on'))) return; open(li); sync(); });
+  });
+  sync();
   const setW = () => document.querySelectorAll('.gsite').forEach(g => g.style.setProperty('--w', g.clientWidth - 24 + 'px')); setW(); addEventListener('resize', setW); items.forEach(li => li.addEventListener('click', () => setTimeout(setW, 50)));
   const first = document.querySelector('.svc > li.on'); if (first) count(first);
 })();
@@ -483,7 +491,7 @@
     } else if (S.step === 2) {
       h = `<h3 class="pl-q">Who and when?</h3><p class="pl-label">Who will use it</p>${chips(['My customers', 'My staff', 'Both'], S.who, false)}<p class="pl-label">When do you need it</p>${chips(['As soon as possible', 'In 1–2 months', 'No rush'], S.when, false)}<button type="button" class="pl-next">Next &rarr;</button>`;
     } else if (S.step === 3) {
-      h = `<h3 class="pl-q">Your idea in one line</h3><p class="pl-sub">Optional, but it helps us come back with something specific.</p><input class="pl-in" id="plName" placeholder="Business name" value="${esc(S.name)}" autocomplete="organization"><textarea class="pl-in" id="plIdea" rows="3" placeholder="e.g. A booking site for my salon with deposits paid online">${esc(S.idea)}</textarea><button type="button" class="pl-next">Show my blueprint &rarr;</button>`;
+      h = `<h3 class="pl-q">Your idea in one line</h3><p class="pl-sub">Optional, but it helps us come back with something specific.</p><label class="pl-lab" for="plName">Business or project name (optional)</label><input class="pl-in" id="plName" placeholder="Business name" value="${esc(S.name)}" autocomplete="organization"><label class="pl-lab" for="plIdea">Describe your idea in one line (optional)</label><textarea class="pl-in" id="plIdea" rows="3" placeholder="e.g. A booking site for my salon with deposits paid online">${esc(S.idea)}</textarea><button type="button" class="pl-next">Show my blueprint &rarr;</button>`;
     } else {
       const T = TYPES[S.type];
       const extra = { web: ['Mobile-first design', 'Set up for Google search'], app: ['Secure hosting & backups', 'Works on phone and desktop'], mob: ['Published to Google Play', 'Ready for the App Store'], bot: ['Runs day and night', 'You approve anything unusual'] }[S.type];
