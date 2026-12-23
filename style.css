@@ -624,3 +624,38 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,4vw,48px)}
 .jb-track[hidden]{display:none!important}
 .jb-btn[hidden]{display:none!important}
 @media(max-width:800px){.jb-tabs{flex:1 1 100%}.jb-ctl{margin-left:auto}}
+
+/* ===== v30: proof-first homepage ===== */
+.jb-acts{display:flex;flex-wrap:wrap;gap:10px}
+.see-all{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,4vh,40px);font:400 clamp(26px,3vw,40px)/1 var(--disp);text-transform:uppercase;border-bottom:2px solid var(--a);padding-bottom:6px}
+.see-all span{color:var(--a);transition:transform .3s}
+.see-all:hover span{transform:translateX(6px)}
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.how-steps li{padding:26px 22px 30px;border-top:2px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),transparent);position:relative}
+.how-steps li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:36px;background:var(--a)}
+.how-steps b{font:400 44px/1 var(--disp);color:var(--a);display:block;margin-bottom:14px}
+.how-steps h3{font:400 clamp(24px,2.2vw,34px)/1 var(--disp);text-transform:uppercase;margin:0 0 10px}
+.how-steps p{margin:0;color:#b9b5ac;font-size:15px}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;margin-top:clamp(28px,5vh,56px);padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);max-width:860px}
+.founder-mark{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16161a;color:var(--ink)}
+.founder-mark svg{width:30px;height:30px}
+.founder p{margin:0;color:#cfcbc2}
+.founder strong{color:var(--ink)}
+@media(max-width:900px){.how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how-steps{grid-template-columns:minmax(0,1fr);gap:0}.how-steps li{padding:20px 0 22px;background:none}.founder{grid-template-columns:1fr;padding:20px}}
+/* 3 projects: tabs wrap instead of being cut off on phones */
+@media(max-width:800px){.jb-tabs{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}.jb-tab{font-size:13px}}
+/* no empty screen between the services heading and the list on phones */
+@media(max-width:760px){.services .sec-head{margin-bottom:28px}}
+/* keep the Ora button off the content on phones */
+@media(max-width:760px){.ora-btn{width:50px;height:50px}.ora-btn svg{width:30px;height:30px}.ora .ora-hi,.ora-hello{display:none}}
+.jb-min{display:none!important}
+@media(max-width:560px){
+  .how-steps{grid-template-columns:1fr 1fr;gap:0 14px}
+  .how-steps li{padding:16px 0 18px}
+  .how-steps b{font-size:30px;margin-bottom:8px}
+  .how-steps h3{font-size:22px}
+  .how-steps p{font-size:13px;line-height:1.5}
+  .founder{margin-top:18px}
+  .product .flow{display:none}
+}

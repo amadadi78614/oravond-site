@@ -118,8 +118,18 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
       <table id="tbl" hidden><thead><tr><th scope="col">File</th><th scope="col">Type</th><th scope="col">Supplier</th><th scope="col">Supplier VAT no</th><th scope="col">Invoice no</th><th scope="col">Invoice date</th><th scope="col">Due date</th><th scope="col">Currency</th><th scope="col">Subtotal</th><th scope="col">VAT</th><th scope="col">Total</th><th scope="col">Status and checks</th></tr></thead><tbody id="rows"></tbody></table>
     </div>
   </section>
+  <section class="panel" id="supported" style="padding:22px">
+    <details>
+      <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">What the beta reads today</summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:12px;font-size:14px;line-height:1.55">
+        <div><b>Available now</b><ul style="margin:8px 0 0;padding-left:18px"><li>Text-based PDF invoices and credit notes</li><li>Supplier, VAT number, invoice number, dates, currency, subtotal, VAT, total</li><li>Checks: arithmetic, missing fields, dates, duplicates, VAT rate</li><li>Excel and CSV export with an edit log</li><li>Processing in your browser</li></ul></div>
+        <div><b>Planned</b><ul style="margin:8px 0 0;padding-left:18px"><li>Scanned PDFs and photos</li><li>Receipts</li><li>Line items</li><li>Sign-in and saved batches</li><li>Export to accounting systems</li></ul></div>
+        <div><b>Not supported yet</b><ul style="margin:8px 0 0;padding-left:18px"><li>Several invoices in one PDF (flagged for review)</li><li>Image files such as JPG or PNG</li><li>Sending invoices by WhatsApp or email</li></ul></div>
+      </div>
+    </details>
+  </section>
 </main>
-<footer><span>Oravond Capture is in beta. Checks cover arithmetic, missing fields, dates, duplicates and VAT reasonableness; they do not confirm tax compliance or approval for payment.</span><span><a href="privacy.html">Privacy</a> · <a href="index.html#contact">Feedback</a></span></footer>
+<footer><span>Oravond Capture is in beta. Checks cover arithmetic, missing fields, dates, duplicates and VAT reasonableness; they do not confirm tax compliance or approval for payment.</span><span><a href="work.html">Our work</a> · <a href="privacy.html">Privacy</a> · <a href="index.html#contact">Feedback</a></span></footer>
 
 <script src="xlsx.full.min.js"></script>
 <script src="extract.js?v=2"></script>

@@ -258,19 +258,12 @@
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, { offset: 0, duration: 1.6 }); } }));
   }
 
-  /* hero zoom-through: fly into the O, signature writes itself */
+  /* hero: fades up as you scroll on. No pinning, so the next section (proof) arrives straight away. */
   if (!reduce) {
-    const ht = gsap.timeline({ scrollTrigger: { trigger: '.hero', pin: true, start: 'top top', end: '+=160%', scrub: .6, refreshPriority: 2 } });
-    ht.to('.hero .mega', { y: -80, opacity: 0, ease: 'power1.in', duration: .22 }, .1)
-      .to('.hero .eyebrow, .hero-foot', { opacity: 0, y: -40, ease: 'power1.in', duration: .14 }, .08)
-      .to(Z, { v: 1, ease: 'power2.in', duration: .62 }, 0)
-      .to('.sig-wrap', { opacity: 1, duration: .06 }, .4)
-      .to('.mark .ring', { strokeDashoffset: 0, ease: 'none', duration: .22 }, .42)
-      .to('.mark .dot', { attr: { r: 11 }, ease: 'back.out(3)', duration: .07 }, .62)
-      .to('.word .ch', { opacity: 1, y: 0, stagger: .015, ease: 'power3.out', duration: .08 }, .58)
-      .fromTo('.sig-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .08 }, .88)
-      .to({}, { duration: .1 })
-      .to(Z, { v: 0, ease: 'none', duration: .02 });
+    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } })
+      .to('.hero .mega', { y: -60, opacity: .15, ease: 'none' }, 0)
+      .to('.hero .eyebrow, .hero-foot', { opacity: 0, y: -30, ease: 'none' }, 0)
+      .to(Z, { v: .35, ease: 'none' }, 0);
   }
 
   /* caption names what the particles show */
@@ -319,7 +312,7 @@
       gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
     /* manifesto words light up */
-    gsap.to('.scrub-words .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 80%', end: 'bottom 60%', scrub: true } });
+    if (document.querySelector('.scrub-words')) gsap.to('.scrub-words .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 80%', end: 'bottom 60%', scrub: true } });
     gsap.from('.app-win', { y: 80, rotateX: 18, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.app-win', start: 'top 85%' } });
   }
 
@@ -346,7 +339,7 @@
   const mk = (label, svg) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'jb-btn'; b.setAttribute('aria-label', label); b.innerHTML = svg; ctl.appendChild(b); return b; };
   const prev = mk('Previous project', '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>');
   const next = mk('Next project', '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>');
-  const min = document.createElement('button'); min.type = 'button'; min.className = 'jb-min'; min.setAttribute('aria-controls', track.id = 'work-track'); ctl.appendChild(min);
+  const min = document.createElement('button'); min.type = 'button'; min.className = 'jb-min'; min.setAttribute('aria-controls', track.id = 'work-track'); ctl.appendChild(min); min.hidden = true;
   prev.addEventListener('click', () => setSlide((cur - 1 + slides.length) % slides.length, true));
   next.addEventListener('click', () => setSlide((cur + 1) % slides.length, true));
   nav.append(tabs, ctl);
@@ -385,7 +378,7 @@
   }
   setSlide(0);
   let startMin = false; try { startMin = sessionStorage.getItem('ov-work-min') === '1'; } catch (e) {}
-  setMin(startMin);
+  setMin(false);
 
   /* cursor + magnetic */
   if (finePointer && !reduce) {
