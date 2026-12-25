@@ -94,3 +94,4 @@
 }
 @media (prefers-reduced-motion:reduce){.wv i{animation:none;height:20px}.wcard,.pcard{transition:none}}
 @media(max-width:760px){footer{padding-bottom:26px!important}}
+.wgrid-own{margin-bottom:clamp(16px,2.4vw,28px)}
