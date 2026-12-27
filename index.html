@@ -68,7 +68,7 @@ h1 i{display:block;line-height:1.02}
 .sheet .row b{font-weight:650}
 .sheet .tot{border:0;font-weight:800;padding-bottom:0}
 .note{font-size:13px;color:#5a5f5c;margin-top:12px}
-.docs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.docs{position:absolute;inset:0;z-index:3;pointer-events:none;animation:fl 5s ease-in-out infinite alternate}@keyframes fl{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
 .doc{position:absolute;left:0;top:0;width:190px;margin:-125px 0 0 -95px;background:#fff;color:#1d2021;padding:15px;min-height:240px;font-size:11px;line-height:1.35;box-shadow:0 1px 1px rgba(20,24,20,.16),0 26px 34px -16px rgba(20,24,20,.38);border-radius:2px;transform-origin:50% 50%}
 .doc b{display:block;font-size:14px;letter-spacing:-.02em}
 .doc hr{border:0;border-top:1px solid #d4d8d3;margin:9px 0}
@@ -187,7 +187,7 @@ footer{padding-bottom:72px}
 .rm .open{height:auto}.rm .stage{position:relative;height:auto}
 .rm .hero0{position:relative;height:100svh}.rm .inside{position:relative;clip-path:none!important;padding-block:60px}.rm .led{position:relative}
 .rm .pan{position:relative}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 
 <header class="in" id="hd">
@@ -256,7 +256,7 @@ let W,H,cx,cy,R,far,mob,dk,rr=0;
 const size=()=>{const s=$('stage');W=s.clientWidth;H=calm?innerHeight:s.clientHeight;mob=W<=820;cx=mob?W*.5:W*.73;cy=mob?H*.72:H*.52;R=mob?Math.min(W*.27,H*.145):Math.min(H*.29,W*.142);far=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*1.03;dk=R/(mob?205:215);
  let l='';for(let k=0;k<9;k++){const r=R*(1.75+k*.42);l+=`<circle cx="${cx}" cy="${cy}" r="${r}"/>`}$('lines').innerHTML=`<g fill="none" stroke="currentColor" stroke-width="1.5">${l}</g>`;if(G)G.R3.setSize(W,H,false);draw()};
 // real 3D sheets of paper; the plain HTML ones above stay as the fallback
-const V=+new URLSearchParams(location.search).get('v')||0;let G=null;const make3d=()=>{if(!window.THREE)return;const T=THREE,cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';let R3;try{R3=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:V!=2,powerPreference:V==3?'low-power':'default'})}catch(e){return}
+let G=null;const make3d=()=>{if(!window.THREE)return;const T=THREE,cv=document.createElement('canvas');cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';let R3;try{R3=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
  R3.setPixelRatio(Math.min(devicePixelRatio||1,2));R3.outputEncoding=T.LinearEncoding;const sc=new T.Scene,cam=new T.PerspectiveCamera(40,1,10,6000);
  const tex=(b,i)=>{const r=b[4]=='r',w=r?420:570,h=r?720:750,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=(s,X,Y,f,k,a)=>{x.font=f;x.fillStyle=k||'#1d2021';x.textAlign=a||'left';x.fillText(s,X,Y)};
   x.fillStyle=['#fff','','#ffd9e5','#ffef9a','','#fff'][i]||'#faf9f4';
@@ -277,8 +277,7 @@ let mx=0,my=0,now=0,pg=0;const draw3=()=>{const g=G,f=1500;g.cam.fov=Math.atan(H
   const tz=-q[2]*Math.PI/180;o.m.position.set(x,y,40+i*16);o.m.scale.setScalar(k);o.m.rotation.set([-.3,.34,-.22,.3,-.3,.26][i]*(1-a)+my*.12,[.42,-.36,-.46,.4,-.42,.2][i]*(1-a)+mx*.16,tz+(Math.atan2(cy-(H/2-y),(cx-W/2)-x)*0-a*2.6));
   o.d.position.set(x+14*k,y-34*k,8+i*16);o.d.scale.setScalar(k);o.d.rotation.z=o.m.rotation.z;o.d.material.opacity=.42*(1-a)});
  g.R3.render(g.sc,g.cam);return any};
-let run=0,sk=0,moved=0;const loop=t=>{now=t/1000;const on=G&&!calm&&scrollY<innerHeight*1.4&&!document.hidden&&(V!=1||t-moved<200);if(on&&!(V==4&&t-moved>200&&(sk^=1)))draw3();run=on?requestAnimationFrame(loop):0};
-addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});
+let run=0,moved=0;const loop=t=>{now=t/1000;const on=G&&!calm&&scrollY<innerHeight*1.4&&!document.hidden&&t-moved<200;if(on)draw3();run=on?requestAnimationFrame(loop):0};
 const draw=()=>{const o=$('open').getBoundingClientRect(),p=calm?0:cl(-o.top/(o.height-H));pg=p;
  const z=io(cl((p-.34)/.36)),r=R*Math.pow(far/R,z);rr=r;
  $('ring').style.transform=`translate(${cx}px,${cy}px) scale(${r/70})`;
