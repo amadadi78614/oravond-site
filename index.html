@@ -40,7 +40,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 header .go{background:var(--ink);color:#fff;border-color:var(--ink)}
 header.w .go{background:#fff;color:var(--ink);border-color:#fff}
 header .go:hover{background:var(--x)!important;color:var(--xi)!important;border-color:var(--x)!important}
-header{transition:color .4s,transform .5s var(--ease)}header.up{transform:translateY(-110%)}header:focus-within{transform:none}
+header{transition:color .4s,background .3s,transform .5s var(--ease)}header.sol{background:var(--paper)}header.sol.w{background:var(--ink)}header.up{transform:translateY(-110%)}header:focus-within{transform:none}
 header.w .mb:hover{background:#fff;color:var(--ink)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu{position:fixed;inset:0;z-index:60;background:var(--m);color:var(--mi);display:flex;flex-direction:column;justify-content:space-between;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 28px;clip-path:circle(0 at 92% 40px);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
@@ -121,11 +121,11 @@ h1 i{display:block;line-height:1.02}
 
 /* how */
 .hw{background:var(--ink);color:#fff;padding-block:clamp(90px,15vh,170px)}
-.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vw;margin:clamp(40px,8vh,90px) 0;border-top:2px solid #4a4d4e}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3vw;margin:clamp(40px,8vh,90px) 0;border-top:2px solid #4a4d4e;position:relative}
 .st4 li{padding-top:26px;position:relative}
 .st4 li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink);border:4px solid #fff}
-.st4 li:last-child::before{background:var(--x);border-color:var(--x)}
-[data-c=pink] .st4 li:last-child::before,[data-c=canary] .st4 li:last-child::before{background:var(--m);border-color:var(--m)}
+.st4{--p:0}.st4::before{content:"";position:absolute;top:-2px;left:0;width:100%;height:2px;background:var(--sg);transform:scaleX(var(--p));transform-origin:0 0}
+.st4 li::before{transition:background .4s,border-color .4s}.st4 li.d::before{background:var(--sg);border-color:var(--sg)}.st4 li p,.st4 li h3{transition:opacity .4s}.js .st4 li:not(.d) h3,.js .st4 li:not(.d) p{opacity:.72}
 ol{list-style:none;padding:0}
 .st4 h3{font-size:clamp(22px,1.9vw,28px);line-height:1.1;margin-bottom:10px;letter-spacing:-.02em}
 .st4 p{color:#cfd2cf}
@@ -143,7 +143,17 @@ ol{list-style:none;padding:0}
 .ct>div{position:relative}
 .ct h2{font-size:clamp(46px,8vw,124px);max-width:10ch}
 .ct p{font-size:20px;max-width:40ch;margin:24px 0 28px}
-.ct .big{font-size:clamp(20px,2.2vw,30px);font-weight:700;margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 36px}
+.cg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;margin-top:clamp(28px,5vh,52px);align-items:start}
+.cg form{background:#fff;color:#131415;border-radius:10px;padding:clamp(18px,2.4vw,32px)}
+.cg label{display:block;font-weight:650;font-size:15px;margin-bottom:6px}
+.cg textarea,.cg input,.cg select{width:100%;font:16px/1.4 Archivo,Arial,sans-serif;color:#131415;background:#f4f5f3;border:1.5px solid #8b918d;border-radius:7px;padding:12px;min-height:48px;resize:vertical}
+.cg textarea::placeholder{color:#5c625e}
+.cg :is(textarea,input,select):focus{outline:3px solid #2136d4;outline-offset:1px}
+.two{display:grid;grid-template-columns:.7fr 1.3fr;gap:14px;margin-top:16px}
+.ct .cg form .btn{border-color:#131415}.ct .cg form .btn.f{background:#2136d4;border-color:#2136d4;color:#fff}.ct .cg form .btn:hover{background:#131415;color:#fff;border-color:#131415}
+.cg form .acts{margin-top:18px}.cg small{display:block;margin-top:12px;font-size:14px;color:#4c524e}.ct #er{color:#b3261e;font-size:15px;font-weight:600;margin:14px 0 0}
+.cg>div>p{margin:0!important}
+.ct .big{font-size:clamp(20px,2.2vw,30px);font-weight:700;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 36px}
 .ct .big a{padding:8px 0}
 footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(70px,13vh,140px);padding-top:16px;font-size:15px;border-top:1.5px solid currentColor}
 footer span:last-child{margin-left:auto}
@@ -170,12 +180,14 @@ footer span:last-child{margin-left:auto}
  .vs{min-height:0;height:min(112vw,480px);order:-1;margin-bottom:14px}
  .tl button{min-height:56px}
  .st4{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid #4a4d4e;gap:30px;margin-left:7px}
+ .st4::before{top:0;left:-2px;width:2px;height:100%;transform:scaleY(var(--p))}
  .st4 li{padding:0 0 0 26px}
  .st4 li::before{top:4px;left:-9px}
  .fd{grid-template-columns:minmax(0,1fr)}
  .ct>.o{width:110vw;right:-50vw;top:-20vw}
  .pair{padding:12px;gap:10px}.pair .doc{width:138px;padding:11px;min-height:200px}.pair .doc .m{left:11px;right:11px;font-size:12px}.pair .doc b{font-size:13px}.flds{width:150px;padding:4px 14px}
  footer span:last-child{margin-left:0}
+ .cg{grid-template-columns:minmax(0,1fr);gap:30px}.two{grid-template-columns:minmax(0,1fr)}.cg form .btn{width:100%}
 }
 /* preview only: colour choice */
 .pk{position:fixed;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#fff;color:#131415;border-radius:12px;padding:5px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font-size:14px;white-space:nowrap}
@@ -223,8 +235,11 @@ footer span:last-child{margin-left:auto}
  <div class="fd" id="fd"><p>Years spent automating finance and operations work inside large companies: invoices, payments, reconciliations and reporting. Oravond brings that to businesses of any size.</p><div><svg viewBox="0 0 560 250" role="img" aria-label="Nomz, signature"><text x="280" y="175" text-anchor="middle">Nomz</text></svg><small>Founder. You deal with him from the first call to launch.</small></div></div>
 </section>
 
-<section class="ct in on-m" id="contact" data-m><svg class="o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="none" stroke="currentColor" stroke-width="34"/></svg><div><h2>Tell us what <i>eats your time</i></h2><p>Send us the job you want off your desk. WhatsApp opens with four short questions to fill in, and the first call is free.</p><div class="acts"><a class="btn f" href="https://wa.me/27835078601?text=Hi%20Oravond.%0A%0AThe%20job%20I%20want%20off%20my%20desk%3A%20%0AHow%20often%20we%20do%20it%3A%20%0AWhat%20we%20use%20now%20%28Excel%2C%20email%2C%20a%20system%29%3A%20%0AMy%20name%20and%20company%3A%20">WhatsApp us</a></div>
- <div class="big"><a href="mailto:hello@oravond.com">hello@oravond.com</a><a href="tel:+27835078601">+27 83 507 8601</a></div>
+<section class="ct in on-m" id="contact" data-m><svg class="o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="none" stroke="currentColor" stroke-width="34"/></svg><div><h2>Tell us what <i>eats your time</i></h2><div class="cg"><form id="eq" novalidate><label for="q1">What job do you want off your desk?</label><textarea id="q1" rows="3" placeholder="We retype supplier invoices into Excel" required></textarea>
+ <div class="two"><div><label for="q2">How often?</label><select id="q2"><option>Every day</option><option>Every week</option><option>Every month</option><option>Now and then</option></select></div><div><label for="q3">Your name and company</label><input id="q3" autocomplete="name" required></div></div>
+ <p id="er" role="alert" hidden></p><div class="acts"><button class="btn f" type="submit">Continue on WhatsApp</button><button class="btn" type="button" id="em">Continue by email</button></div><small>Your message opens ready to send. Nothing is sent until you press send.</small></form>
+ <div><p>The first call is free and takes 20 minutes. You get a fixed quote before any work starts.</p><div class="big"><a href="mailto:hello@oravond.com">hello@oravond.com</a><a href="tel:+27835078601">+27 83 507 8601</a></div>
+ </div></div>
  <footer><span>© 2026 Oravond</span><span>Oravond is a brand of Buy-N-Gain SA (Pty) Ltd</span><a href="https://oravond.com/work.html">Work</a><a href="https://oravond.com/privacy.html">Privacy</a><span>Created by Nomz</span></footer></div></section>
 </main>
 <div class="pk" id="pk" hidden role="group" aria-label="Preview colours"><button data-k="" aria-label="Carbon" aria-pressed="true"><s style="--p:#2136d4;--q:#ffd43a"></s>Carbon</button><button data-k="pink" aria-label="Pink copy" aria-pressed="false"><s style="--p:#ffa3c4;--q:#2136d4"></s>Pink copy</button><button data-k="canary" aria-label="Canary copy" aria-pressed="false"><s style="--p:#ffd43a;--q:#2136d4"></s>Canary copy</button></div>
@@ -249,6 +264,11 @@ const mn=o=>{$('menu').classList.toggle('o',o);$('mb').setAttribute('aria-expand
 $('mc').addEventListener('click',e=>{e.preventDefault();const o=$('open');scrollTo(0,calm?$('inside').offsetTop:(o.offsetHeight-innerHeight)*.97)});$('mb').onclick=()=>mn(true);$('mx').onclick=()=>mn(false);$('menu').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn(false)));addEventListener('keydown',e=>{if(e.key=='Escape'&&$('menu').classList.contains('o'))mn(false)});
 
 $('pk').hidden=!/colou?rs/.test(location.search+location.hash);$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k?D.dataset.c=b.dataset.k:delete D.dataset.c;for(const x of $('pk').children)x.setAttribute('aria-pressed',x==b);tone()};
+
+const say=()=>{const a=$('q1').value.trim(),n=$('q3').value.trim(),e=$('er'),bad=!a?$('q1'):!n?$('q3'):null;$('q1').setAttribute('aria-invalid',!a);$('q3').setAttribute('aria-invalid',!n);e.hidden=!bad;if(bad){e.textContent=!a?'Tell us the job first, one line is enough.':'Add your name so we know who to reply to.';bad.focus();return null}return `Hi Oravond,\n\nThe job I want off my desk: ${a}\nHow often: ${$('q2').value}\nFrom: ${n}`};
+const go=u=>{const a=document.createElement('a');a.href=u;a.rel='noopener';if(u.startsWith('http'))a.target='_blank';a.click()};
+$('eq').onsubmit=e=>{e.preventDefault();const t=say();if(t)go('https://wa.me/27835078601?text='+encodeURIComponent(t))};
+$('em').onclick=()=>{const t=say();if(t)go('mailto:hello@oravond.com?subject='+encodeURIComponent('Project enquiry')+'&body='+encodeURIComponent(t))};
 
 // opening: where each document lies around the ring (in ring radii), and its tilt
 const L=[[-1.28,-.62,-13],[0,-1.02,7],[1.16,-.3,11],[-.78,.98,9],[1.12,.92,-9],[.3,1.08,-4]],M=[[-1.25,-.55,-12],[.35,-1.12,8],[1.35,-.35,12],[-1.05,.75,8],[1.15,.85,-10],[.05,1.05,-4]];
@@ -289,7 +309,7 @@ const draw=()=>{const o=$('open').getBoundingClientRect(),p=calm?0:cl(-o.top/(o.
  if(!calm){const g=cl((p-.52)/.12);$('led').style.opacity=g;$('led').style.transform=`translateY(${(1-g)*5}vh)`;$('led').inert=g<.5;
  rw.forEach((e,i)=>{const k=cl((p-.6-i*.03)/.06);e.style.clipPath=`inset(0 ${(1-k)*100}% 0 0)`})}};
 const tone=()=>{const ob=$('open').getBoundingClientRect().bottom;if(!calm&&ob>34){$('hd').classList.toggle('w',!D.dataset.c&&rr>Math.hypot(cx-W*.12,cy-34));return}let w=0;for(const e of document.elementsFromPoint(innerWidth/2,34)){if(e.closest('header,.menu'))continue;if(e.closest('.inside,.ct')){w=!D.dataset.c;break}const c=e.closest('[data-w],[data-l]');w=!!c&&c.hasAttribute('data-w');break}$('hd').classList.toggle('w',w)};
-let q=0,py=0;const tick=()=>{q=0;const y=scrollY;if(Math.abs(y-py)>6){$('hd').classList.toggle('up',y>py&&y>$('open').offsetHeight-innerHeight);py=y}if(scrollY<innerHeight*4)draw();tone()};
+const s4=document.querySelector('.st4'),step=()=>{const b=s4.getBoundingClientRect(),v=innerHeight;if(b.top>v||b.bottom<0)return;const p=calm?1:mob?cl((v*.62-b.top)/b.height):cl((v*.82-b.top)/(v*.5));s4.style.setProperty('--p',p);[...s4.children].forEach((l,i)=>l.classList.toggle('d',p>=(i/4)*.98+.01))};let q=0,py=0;const tick=()=>{q=0;const y=scrollY;$('hd').classList.toggle('sol',$('open').getBoundingClientRect().bottom<80);step();if(Math.abs(y-py)>6){$('hd').classList.toggle('up',y>py&&y>$('open').offsetHeight-innerHeight);py=y}if(scrollY<innerHeight*4)draw();tone()};
 addEventListener('scroll',()=>{moved=performance.now();q||(q=requestAnimationFrame(tick))},{passive:true});addEventListener('resize',size);size();tone();document.fonts.load('800 40px Archivo').then(()=>{make3d();size()});
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){$('fd').classList.add('on');o.disconnect()}}),{threshold:.35}).observe($('fd'));
 }</script>
