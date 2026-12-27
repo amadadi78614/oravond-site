@@ -303,7 +303,7 @@ const draw=()=>{const o=$('open').getBoundingClientRect(),p=calm?0:cl(-o.top/(o.
  const z=io(cl((p-.34)/.36)),r=R*Math.pow(far/R,z);rr=r;
  $('ring').style.transform=`translate(${cx}px,${cy}px) scale(${r/70})`;
  if(!calm)$('inside').style.clipPath=z<=0?'circle(0 at 50% 50%)':`circle(${r+.5}px at ${cx}px ${cy}px)`;
- if(G){if(!run&&!calm&&scrollY<innerHeight*1.4)run=requestAnimationFrame(loop);else if(!run)draw3()}else ds.forEach((d,i)=>{const q=(mob?M:L)[i],a=Math.pow(cl((p-.02-i*.022)/.3),1.7),t=Math.atan2(q[1],q[0])+a*2.1,m=Math.hypot(q[0],q[1])*R*(1-a);
+ if(G){if(!run)draw3();if(!run&&!calm&&scrollY<innerHeight*1.4)run=requestAnimationFrame(loop)}else ds.forEach((d,i)=>{const q=(mob?M:L)[i],a=Math.pow(cl((p-.02-i*.022)/.3),1.7),t=Math.atan2(q[1],q[0])+a*2.1,m=Math.hypot(q[0],q[1])*R*(1-a);
   d.style.transform=`translate(${cx+Math.cos(t)*m}px,${cy+Math.sin(t)*m}px) rotate(${q[2]+a*150}deg) scale(${dk*(1-a*.93)})`;d.style.visibility=a>=1?'hidden':'visible'});
  const h=document.querySelector('.head'),f=cl((p-.3)/.16);h.style.opacity=1-f;h.style.transform=`translateX(${-f*8}vw)`;h.style.visibility=f>=1?'hidden':'visible';
  if(!calm){const g=cl((p-.52)/.12);$('led').style.opacity=g;$('led').style.transform=`translateY(${(1-g)*5}vh)`;$('led').inert=g<.5;
