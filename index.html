@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eceeeb">
 <title>Oravond homepage preview</title>
+<meta name="description" content="Oravond builds automation, web apps, websites and mobile apps that take repetitive admin off your team, at a fixed quote.">
 <meta name="claude:search" content="A design preview of a new homepage for Oravond, a software studio. Scattered invoices are pulled into a large ring as you scroll, the view flies through the ring into a full-colour section where they become a finished table, then full-colour panels show live client work, services, how projects run and contact details.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -95,7 +96,7 @@ h1 i{display:block;line-height:1.02}
 /* services */
 .sv{position:relative;z-index:2;background:var(--paper);padding-block:clamp(90px,15vh,160px)}
 .tabs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;margin-top:clamp(36px,6vh,70px);align-items:stretch}
-.tl button{display:block;width:100%;text-align:left;padding:clamp(10px,1.7vh,18px) 0;border-bottom:1.5px solid var(--soft);font:800 clamp(28px,3.3vw,50px)/1.05 Archivo;font-stretch:108%;letter-spacing:-.035em;color:#6b716d;transition:color .35s}
+.tl button{display:block;width:100%;text-align:left;padding:clamp(10px,1.7vh,18px) 0;border-bottom:1.5px solid var(--soft);font:800 clamp(28px,3.3vw,50px)/1.05 Archivo;font-stretch:108%;letter-spacing:-.035em;color:#5c625e;transition:color .35s}
 .tl button:hover{color:var(--ink)}
 .tl button[aria-expanded=true]{font-family:Gloock;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
 .tl p{max-width:44ch;padding:14px 0 20px}
@@ -110,7 +111,7 @@ h1 i{display:block;line-height:1.02}
 .flds div{padding:11px 0;border-bottom:1px solid #3a3d3f}.flds div:last-child{border:0}
 .flds span{display:block;font-size:13px;color:#b6bbb7}
 .hand{height:92%;aspect-ratio:9/18.6;background:#fff;border:9px solid #0d0e0f;border-radius:38px;padding:26px 16px;font-size:14px;overflow:hidden}
-.hand h4{font:400 28px/1 Gloock;margin:6px 0 14px}
+.hand .hh{display:block;font:400 28px/1 Gloock;margin:6px 0 14px}
 .hand .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .hand .g span{border:1.5px solid #cfd3cf;border-radius:8px;padding:11px 0;text-align:center;font-weight:600}
 .hand .g .y{background:var(--m);color:var(--mi);border-color:var(--m)}
@@ -156,7 +157,7 @@ footer span:last-child{margin-left:auto}
  .head .btn:not(.f){display:none}
  .led{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;padding-top:76px}
  .led h2{font-size:clamp(36px,10.4vw,60px)}
- .led p{margin:12px 0 0;font-size:16px}.led .acts{display:none}
+ .led p{margin:10px 0 14px;font-size:15px;max-width:none}.led .acts .btn{padding:0 14px;font-size:15px;min-height:46px}.led{gap:16px}.sheet .row{padding:7px 0!important}
  .sheet .row{grid-template-columns:1.6fr .85fr 1.1fr;font-size:14px;padding:9px 0}
  .sheet .row>*:nth-child(3){display:none}
  .pan{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;padding-top:calc(env(safe-area-inset-top,0px) + 88px);padding-bottom:0}
@@ -180,7 +181,6 @@ footer span:last-child{margin-left:auto}
 .pk button{min-height:44px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:8px;font-weight:600}
 .pk button[aria-pressed=true]{background:#e6e9e5}
 @media(max-width:820px){.pk{gap:0;padding:3px;border-radius:26px}.pk button{padding:0 12px;border-radius:23px;font-size:0;gap:0}}
-footer{padding-bottom:72px}
 .pk s{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--q),inset 0 0 0 12px var(--p)}
 @media(prefers-reduced-motion:reduce){.pk{position:absolute}}
 /* calm version: no pinning */
@@ -195,7 +195,7 @@ footer{padding-bottom:72px}
  <nav aria-label="Main"><a class="btn go" href="#contact">Start a project</a><button class="btn mb" id="mb" aria-expanded="false" aria-controls="menu">Menu</button></nav>
 </header>
 <div class="menu in" id="menu"><div class="t"><b class="brand">oravond</b><button class="btn" id="mx">Close</button></div>
- <ul><li><a href="#work">Work</a><li><a href="#services">Services</a><li><a href="#how">How we work</a><li><a href="https://oravond.com/capture.html">Oravond Capture</a><li><a href="#contact">Contact</a></ul>
+ <ul><li><a href="#work">Work</a><li><a href="#services">Services</a><li><a href="#how">How we work</a><li><a href="#open" id="mc">Oravond Capture</a><li><a href="#contact">Contact</a></ul>
  <span>hello@oravond.com</span></div>
 
 <main id="top">
@@ -205,7 +205,7 @@ footer{padding-bottom:72px}
  <div class="head in"><h1>Software that <i>does the admin</i></h1><p>Automation, web apps and websites that take repetitive admin off your team. You talk to the person who builds it, and you get a fixed quote before any work starts.</p><div class="acts"><a class="btn f" href="#work">See live client work</a><a class="btn" href="#contact">Start a project</a></div></div>
  <div class="docs" id="docs" aria-hidden="true"></div></div>
  <div class="inside on-m" id="inside" data-m><div class="led in" id="led">
-  <div><h2>Every invoice, <i>read and checked</i></h2><p>Oravond Capture turns a batch of PDF invoices into one clean table, ready for Excel. Your files never leave your browser.</p><div class="acts"><a class="btn f" href="https://oravond.com/capture.html">Try the beta free</a></div></div>
+  <div><h2>Every invoice, <i>read and checked</i></h2><p>Oravond Capture is our own product. It turns a batch of PDF invoices into one clean table, ready for Excel, and your files never leave your browser. Need it built around your own process? That is our day job.</p><div class="acts"><a class="btn f" href="https://oravond.com/capture.html">Try the beta free</a><a class="btn" href="#contact">Have one built for you</a></div></div>
   <div class="sheet"><div class="row h"><span>Supplier</span><span>Date</span><span>VAT (R)</span><span>Total (R)</span></div><div id="rows"></div><p class="note">Sample invoices</p></div>
  </div></div>
 </div></section>
@@ -222,11 +222,11 @@ footer{padding-bottom:72px}
  <div class="fd" id="fd"><p>Years spent automating finance and operations work inside large companies: invoices, payments, reconciliations and reporting. Oravond brings that to businesses of any size.</p><div><svg viewBox="0 0 560 250" role="img" aria-label="Nomz, signature"><text x="280" y="175" text-anchor="middle">Nomz</text></svg><small>Founder. You deal with him from the first call to launch.</small></div></div>
 </section>
 
-<section class="ct in on-m" id="contact" data-m><svg class="o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="none" stroke="currentColor" stroke-width="34"/></svg><div><h2>Tell us what <i>eats your time</i></h2><p>Send a message with the job you want off your desk. The first call is free.</p><div class="acts"><a class="btn f" href="https://wa.me/27835078601?text=Hi%20Oravond%2C%20I%20have%20a%20project%20idea.">WhatsApp us</a></div>
+<section class="ct in on-m" id="contact" data-m><svg class="o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="none" stroke="currentColor" stroke-width="34"/></svg><div><h2>Tell us what <i>eats your time</i></h2><p>Send us the job you want off your desk. WhatsApp opens with four short questions to fill in, and the first call is free.</p><div class="acts"><a class="btn f" href="https://wa.me/27835078601?text=Hi%20Oravond.%0A%0AThe%20job%20I%20want%20off%20my%20desk%3A%20%0AHow%20often%20we%20do%20it%3A%20%0AWhat%20we%20use%20now%20%28Excel%2C%20email%2C%20a%20system%29%3A%20%0AMy%20name%20and%20company%3A%20">WhatsApp us</a></div>
  <div class="big"><a href="mailto:hello@oravond.com">hello@oravond.com</a><a href="tel:+27835078601">+27 83 507 8601</a></div>
  <footer><span>© 2026 Oravond</span><span>Oravond is a brand of Buy-N-Gain SA (Pty) Ltd</span><a href="https://oravond.com/work.html">Work</a><a href="https://oravond.com/privacy.html">Privacy</a><span>Created by Nomz</span></footer></div></section>
 </main>
-<div class="pk" id="pk" role="group" aria-label="Preview colours"><button data-k="" aria-label="Carbon" aria-pressed="true"><s style="--p:#2136d4;--q:#ffd43a"></s>Carbon</button><button data-k="pink" aria-label="Pink copy" aria-pressed="false"><s style="--p:#ffa3c4;--q:#2136d4"></s>Pink copy</button><button data-k="canary" aria-label="Canary copy" aria-pressed="false"><s style="--p:#ffd43a;--q:#2136d4"></s>Canary copy</button></div>
+<div class="pk" id="pk" hidden role="group" aria-label="Preview colours"><button data-k="" aria-label="Carbon" aria-pressed="true"><s style="--p:#2136d4;--q:#ffd43a"></s>Carbon</button><button data-k="pink" aria-label="Pink copy" aria-pressed="false"><s style="--p:#ffa3c4;--q:#2136d4"></s>Pink copy</button><button data-k="canary" aria-label="Canary copy" aria-pressed="false"><s style="--p:#ffd43a;--q:#2136d4"></s>Canary copy</button></div>
 <script src="three.min.js"></script>
 <script>{
 const $=s=>document.getElementById(s),D=document.documentElement;D.classList.add('js');
@@ -239,15 +239,15 @@ const P=[['Lowveld Padel','A league platform with live standings, player ratings
 $('pans').innerHTML=P.map((p,i)=>`<article class="pan in" ${i==0||i==3?'data-w':'data-l'} style="--b:${p[5]};--c:${p[6]};--a:${p[7]};--k:${p[8]}"><img class="shot" src="img/${p[2]}-desk.webp" width="1600" height="1000" alt="${p[0]} website on a computer" loading="lazy"><img class="ph" src="img/${p[2]}-phone.webp" width="520" height="1125" alt="${p[0]} on a phone" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p><div class="acts"><a class="btn f" href="https://${p[4]}">Open the site</a><a class="btn" href="https://oravond.com/work/${p[3]}.html">Case study</a></div></div></article>`).join('');
 const ar='<svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h52M42 3l12 12-12 12"/></svg>';
 const nd=(x,y,t,f)=>`<rect x="${x}" y="${y}" width="150" height="62" rx="8" fill="${f||'#fff'}"/><text x="${x+75}" y="${y+38}" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="20" fill="${f?'#fff':'#131415'}">${t}</text>`;
-const S=[['Automation and AI','Bots and AI that read invoices and emails, capture, reconcile and report, so your team stops retyping.',`<div class="pair">${doc(B[0],0)}${ar}<div class="flds"><div><span>Supplier</span>Acme Supplies</div><div><span>VAT</span>R 549.13</div><div><span>Total</span>R 4 210.00</div></div></div>`,'var(--m)'],['Web applications','Portals, dashboards and platforms with real logins, data and payments.','<img src="img/lowveld-desk-2.webp" alt="" loading="lazy">','#0b1030'],['Websites','Fast sites that make people stop scrolling and start asking.','<img src="img/kitchen-desk.webp" alt="" loading="lazy">','#0a2b1f'],['Mobile apps','Android apps published to Google Play, with offline use and notifications.','<div class="hand">Concept app<h4>Book a cut and style</h4>Friday 19<div class="g"><span>09:00</span><span class="y">10:30</span><span>12:00</span><span>14:30</span></div><div class="cta">Pay deposit and book</div></div>','#c9cdc8'],['Bespoke software','Built around how your business actually works, not the other way round.',`<svg class="flow" viewBox="0 0 560 420"><path style="stroke:var(--mi)" d="M95 90v90q0 30 30 30h310q30 0 30 30v90M465 90v90q0 30-30 30H125q-30 0-30 30v90" fill="none" stroke-width="4"/>${nd(20,40,'Orders')+nd(390,40,'Stock')+nd(205,179,'Your process','#131415')+nd(20,318,'Invoices')+nd(390,318,'Reports')}</svg>`,'var(--m)']];
+const S=[['Automation and AI','Bots and AI that read invoices and emails, capture, reconcile and report, so your team stops retyping.',`<div class="pair">${doc(B[0],0)}${ar}<div class="flds"><div><span>Supplier</span>Acme Supplies</div><div><span>VAT</span>R 549.13</div><div><span>Total</span>R 4 210.00</div></div></div>`,'var(--m)'],['Web applications','Portals, dashboards and platforms with real logins, data and payments.','<img src="img/lowveld-desk-2.webp" alt="" loading="lazy">','#0b1030'],['Websites','Fast sites that make people stop scrolling and start asking.','<img src="img/kitchen-desk.webp" alt="" loading="lazy">','#0a2b1f'],['Mobile apps','Android apps published to Google Play, with offline use and notifications.','<div class="hand">Concept: a salon booking app<b class="hh">Book a cut and style</b>Friday 19<div class="g"><span>09:00</span><span class="y">10:30</span><span>12:00</span><span>14:30</span></div><div class="cta">Pay deposit and book</div></div>','#c9cdc8'],['Bespoke software','Built around how your business actually works, not the other way round.',`<svg class="flow" viewBox="0 0 560 420"><path style="stroke:var(--mi)" d="M95 90v90q0 30 30 30h310q30 0 30 30v90M465 90v90q0 30-30 30H125q-30 0-30 30v90" fill="none" stroke-width="4"/>${nd(20,40,'Orders')+nd(390,40,'Stock')+nd(205,179,'Your process','#131415')+nd(20,318,'Invoices')+nd(390,318,'Reports')}</svg>`,'var(--m)']];
 $('tl').innerHTML=S.map((s,i)=>`<div><button id="t${i}" aria-expanded="${!i}" aria-controls="p${i}">${s[0]}</button><p id="p${i}" ${i?'hidden':''}>${s[1]}</p></div>`).join('');
 $('vs').innerHTML=S.map((s,i)=>`<div class="v ${i?'':'on'}" style="background:${s[3]}">${s[2]}</div>`).join('');
 const pick=i=>{[...$('vs').children].forEach((v,k)=>v.classList.toggle('on',k==i));S.forEach((_,k)=>{$('t'+k).setAttribute('aria-expanded',k==i);$('p'+k).hidden=k!=i})};
 S.forEach((_,i)=>$('t'+i).onclick=()=>pick(i));
 const mn=o=>{$('menu').classList.toggle('o',o);$('mb').setAttribute('aria-expanded',o);(o?$('mx'):$('mb')).focus({preventScroll:true})};
-$('mb').onclick=()=>mn(true);$('mx').onclick=()=>mn(false);$('menu').querySelectorAll('a').forEach(a=>a.onclick=()=>mn(false));addEventListener('keydown',e=>{if(e.key=='Escape'&&$('menu').classList.contains('o'))mn(false)});
+$('mc').addEventListener('click',e=>{e.preventDefault();const o=$('open');scrollTo(0,calm?$('inside').offsetTop:(o.offsetHeight-innerHeight)*.97)});$('mb').onclick=()=>mn(true);$('mx').onclick=()=>mn(false);$('menu').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn(false)));addEventListener('keydown',e=>{if(e.key=='Escape'&&$('menu').classList.contains('o'))mn(false)});
 
-$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k?D.dataset.c=b.dataset.k:delete D.dataset.c;for(const x of $('pk').children)x.setAttribute('aria-pressed',x==b);tone()};
+$('pk').hidden=!/colou?rs/.test(location.search+location.hash);$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.k?D.dataset.c=b.dataset.k:delete D.dataset.c;for(const x of $('pk').children)x.setAttribute('aria-pressed',x==b);tone()};
 
 // opening: where each document lies around the ring (in ring radii), and its tilt
 const L=[[-1.28,-.62,-13],[0,-1.02,7],[1.16,-.3,11],[-.78,.98,9],[1.12,.92,-9],[.3,1.08,-4]],M=[[-1.25,-.55,-12],[.35,-1.12,8],[1.35,-.35,12],[-1.05,.75,8],[1.15,.85,-10],[.05,1.05,-4]];
