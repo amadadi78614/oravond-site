@@ -174,8 +174,8 @@ ol{list-style:none;padding:0}
 .ct .cg form .btn{border-color:#131415}.ct .cg form .btn.f{background:#2136d4;border-color:#2136d4;color:#fff}.ct .cg form .btn:hover{background:#131415;color:#fff;border-color:#131415}
 .cg form .acts{margin-top:18px}.cg small{display:block;margin-top:12px;font-size:14px;color:#4c524e}.ct #er{color:#b3261e;font-size:15px;font-weight:600;margin:14px 0 0}
 .cg>div>p{margin:0!important}
-.ct .big{font-size:clamp(20px,2.2vw,30px);font-weight:700;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 36px}
-.ct .big a{padding:8px 0}
+.ct .big{margin-top:30px;display:grid;gap:12px;justify-items:start}
+.ct .big a{text-decoration:none;font-weight:500;font-size:clamp(20px,1.55vw,23px);line-height:1.3;letter-spacing:-.005em;font-variant-numeric:tabular-nums;padding:4px 0;transition:color .25s}.ct .big span{display:block;font-size:14px;letter-spacing:0;margin-bottom:2px}.ct .big a:hover{color:var(--x)}
 footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(70px,13vh,140px);padding-top:16px;font-size:15px;border-top:1.5px solid currentColor}
 footer span:last-child{margin-left:auto}
 
@@ -262,7 +262,7 @@ footer span:last-child{margin-left:auto}
 <section class="ct in on-m" id="contact" data-m><svg class="o" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="78" fill="none" stroke="currentColor" stroke-width="34"/></svg><div><h2>Tell us what <i>eats your time</i></h2><div class="cg"><form id="eq" novalidate><label for="q1">What job do you want off your desk?</label><textarea id="q1" rows="3" placeholder="We retype supplier invoices into Excel" required></textarea>
  <div class="two"><div><label for="q2">How often?</label><select id="q2"><option>Every day</option><option>Every week</option><option>Every month</option><option>Now and then</option></select></div><div><label for="q3">Your name and company</label><input id="q3" autocomplete="name" required></div></div>
  <p id="er" role="alert" hidden></p><div class="acts"><button class="btn f" type="submit">Continue on WhatsApp</button><button class="btn" type="button" id="em">Continue by email</button></div><small>Your message opens ready to send. Nothing is sent until you press send.</small></form>
- <div><p>The first call is free and takes 20 minutes. You get a fixed quote before any work starts.</p><div class="big"><a href="mailto:hello@oravond.com">hello@oravond.com</a><a href="tel:+27835078601">+27 83 507 8601</a></div>
+ <div><p>The first call is free and takes 20 minutes. You get a fixed quote before any work starts.</p><div class="big"><a href="mailto:hello@oravond.com"><span>Email</span>hello@oravond.com</a><a href="tel:+27835078601"><span>Phone</span>+27 83 507 8601</a></div>
  </div></div>
  <footer><span>© 2026 Oravond</span><span>Oravond is a brand of Buy-N-Gain SA (Pty) Ltd</span><a href="https://oravond.com/work.html">Work</a><a href="https://oravond.com/privacy.html">Privacy</a><span>Created by Nomz</span></footer></div></section>
 </main>
@@ -299,7 +299,7 @@ $('em').onclick=()=>{const t=say();if(t)go('mailto:hello@oravond.com?subject='+e
 const ringWork=async()=>{if(!window.THREE||calm)return;const T=THREE,cv=$('rc');let g;try{g=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'})}catch(e){return}
  g.outputEncoding=T.LinearEncoding;const im=s=>new Promise(r=>{const i=new Image;i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
  const pics=await Promise.all(P.flatMap(p=>[im(`img/${p[2]}-desk.webp`),im(`img/${p[2]}-phone.webp`)]));if(pics.some(x=>!x)){g.dispose();return}await document.fonts.load('80px Gloock');
- $('pans').hidden=true;$('rg').hidden=false;
+ let used=0;for(const e of['wheel','touchstart','keydown'])addEventListener(e,()=>used=1,{once:true,passive:true});$('pans').hidden=true;$('rg').hidden=false;if(/^#(services|how|plan|contact)$/.test(location.hash)&&!used)document.querySelector(location.hash).scrollIntoView();
  const N=P.length,sc=new T.Scene,cam=new T.PerspectiveCamera(30,1,.1,100),wait=()=>new Promise(r=>setTimeout(r,0));
  const tx=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t};
  const rr2=(x,a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)};
