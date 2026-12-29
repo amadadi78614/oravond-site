@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Oravond · Software, apps and automation that cut admin</title>
+<title>Oravond | Websites, web apps and automation for business</title>
 <meta name="description" content="Oravond builds automation, web apps, websites and mobile apps that take repetitive admin off your team. See live client work, then get a fixed quote after a free 20-minute call.">
 <meta name="theme-color" content="#eceeeb">
 <meta property="og:title" content="Oravond · Software that does the admin">
@@ -184,7 +184,8 @@ ol{list-style:none;padding:0}
 .cg>div>p{margin:0!important}
 .ct .big{margin-top:30px;display:grid;gap:12px;justify-items:start}
 .ct .big a{text-decoration:none;font-weight:500;font-size:clamp(20px,1.55vw,23px);line-height:1.3;letter-spacing:-.005em;font-variant-numeric:tabular-nums;padding:4px 0;transition:color .25s}.ct .big span{display:block;font-size:14px;letter-spacing:0;margin-bottom:2px}.ct .big a:hover{color:var(--x)}
-footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(70px,13vh,140px);padding-top:16px;font-size:15px;border-top:1.5px solid currentColor}
+.svl{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:clamp(70px,13vh,140px);font-weight:600}.svl a{padding:9px 0;text-underline-offset:4px}
+footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;padding-top:16px;font-size:15px;border-top:1.5px solid currentColor}
 footer span:last-child{margin-left:auto}
 
 @media(max-width:820px){
@@ -272,6 +273,7 @@ footer span:last-child{margin-left:auto}
  <p id="er" role="alert" hidden></p><div class="acts"><button class="btn f" type="submit">Continue on WhatsApp</button><button class="btn" type="button" id="em">Continue by email</button></div><small>Your message opens ready to send. Nothing is sent until you press send.</small></form>
  <div><p>The first call is free and takes 20 minutes. You get a fixed quote before any work starts.</p><div class="big"><a href="mailto:hello@oravond.com"><span>Email</span>hello@oravond.com</a><a href="tel:+27835078601"><span>Phone</span>+27 83 507 8601</a></div>
  </div></div>
+ <nav class="svl" aria-label="Services"><a href="/services/websites.html">Websites</a><a href="/services/web-apps.html">Web applications</a><a href="/services/mobile-apps.html">Mobile apps</a><a href="/services/invoice-automation.html">Automation and AI</a><a href="/services/video-adverts.html">Video adverts</a></nav>
  <footer><span>© 2026 Oravond</span><span>Oravond is a brand of Buy-N-Gain SA (Pty) Ltd</span><a href="/work.html">Work</a><a href="/privacy.html">Privacy</a><span>Created by Nomz</span></footer></div></section>
 </main>
 <script src="three.min.js"></script>
@@ -286,8 +288,9 @@ const P=[['Lowveld Padel','A league platform with live standings, player ratings
 $('pans').innerHTML=P.map((p,i)=>`<article class="pan in" ${i!=1?'data-w':'data-l'} style="--b:${p[5]};--c:${p[6]};--a:${p[7]};--k:${p[8]}"><img class="shot" src="img/${p[2]}-desk.webp" width="1600" height="1000" alt="${p[0]} website on a computer" loading="lazy"><img class="ph" src="img/${p[2]}-phone.webp" width="520" height="1125" alt="${p[0]} on a phone" loading="lazy"><div><h3>${p[0]}</h3><p>${p[1]}</p><div class="acts"><a class="btn f" href="https://${p[4]}">Open the site</a><a class="btn" href="/work/${p[3]}.html">Case study</a></div></div></article>`).join('');
 const ar='<svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h52M42 3l12 12-12 12"/></svg>';
 const nd=(x,y,t,f)=>`<rect x="${x}" y="${y}" width="150" height="62" rx="8" fill="${f||'#fff'}"/><text x="${x+75}" y="${y+38}" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="20" fill="${f?'#fff':'#131415'}">${t}</text>`;
+const SL={"Automation and AI": "invoice-automation", "Web applications": "web-apps", "Websites": "websites", "Mobile apps": "mobile-apps"};
 const S=[['Automation and AI','Bots and AI that read invoices and emails, capture, reconcile and report, so your team stops retyping.',`<div class="pair rd" id="rd">${doc(B[0],0)}${ar}<div class="flds"><div><span>Supplier</span><b>Acme Supplies</b></div><div><span>VAT</span><b>R 549.13</b></div><div><span>Total</span><b>R 4 210.00</b></div></div></div>`,'var(--m)'],['Web applications','Portals, dashboards and platforms with real logins, data and payments.','<img src="img/lowveld-desk-2.webp" alt="" loading="lazy">','#0b1030'],['Websites','Fast sites that make people stop scrolling and start asking.','<img src="img/kitchen-desk.webp" alt="" loading="lazy">','#0a2b1f'],['Mobile apps','Android apps published to Google Play, with offline use and notifications.','<div class="hand">Concept: a salon booking app<b class="hh">Book a cut and style</b>Friday 19<div class="g"><span>09:00</span><span class="y">10:30</span><span>12:00</span><span>14:30</span></div><div class="cta">Pay deposit and book</div></div>','#c9cdc8'],['Bespoke software','Built around how your business actually works, not the other way round.',`<svg class="flow" viewBox="0 0 560 420"><path style="stroke:var(--mi)" d="M95 90v90q0 30 30 30h310q30 0 30 30v90M465 90v90q0 30-30 30H125q-30 0-30 30v90" fill="none" stroke-width="4"/>${nd(20,40,'Orders')+nd(390,40,'Stock')+nd(205,179,'Your process','#131415')+nd(20,318,'Invoices')+nd(390,318,'Reports')}</svg>`,'var(--m)']];
-$('tl').innerHTML=S.map((s,i)=>`<div><button id="t${i}" aria-expanded="${!i}" aria-controls="p${i}">${s[0]}</button><p id="p${i}" ${i?'hidden':''}>${s[1]}</p>${i?'':'<button class="btn ag" id="ag">Read this invoice again</button>'}</div>`).join('');
+$('tl').innerHTML=S.map((s,i)=>`<div><button id="t${i}" aria-expanded="${!i}" aria-controls="p${i}">${s[0]}</button><p id="p${i}" ${i?'hidden':''}>${s[1]}${SL[s[0]]?` <a href="/services/${SL[s[0]]}.html">More about ${s[0]=='Automation and AI'?'automation':s[0].toLowerCase()}</a>`:''}</p>${i?'':'<button class="btn ag" id="ag">Read this invoice again</button>'}</div>`).join('');
 const read=()=>{const e=$('rd');if(calm)return;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};$('ag').onclick=()=>{pick(0);read()};
 $('vs').innerHTML=S.map((s,i)=>`<div class="v ${i?'':'on'}" style="background:${s[3]}">${s[2]}</div>`).join('');
 const pick=i=>{[...$('vs').children].forEach((v,k)=>v.classList.toggle('on',k==i));S.forEach((_,k)=>{$('t'+k).setAttribute('aria-expanded',k==i);$('p'+k).hidden=k!=i});$('ag').hidden=i!=0};
@@ -383,4 +386,5 @@ addEventListener('scroll',()=>{moved=performance.now();q||(q=requestAnimationFra
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){read();o.disconnect()}}),{threshold:.5}).observe($('vs'));
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){$('fd').classList.add('on');o.disconnect()}}),{threshold:.35}).observe($('fd'));
 }</script>
+<script src="/hit.js" defer></script>
 </body></html>
