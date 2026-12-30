@@ -4,7 +4,7 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),io=k=>k*k*(3-2*k);
 {const st=$('stage'),ps=q('.pn',st),cs=ps.map(p=>hex(p.dataset.bg)),sp=ps.map(p=>+p.dataset.s);let wake=0,poke=false,t9=0;
 const at=y=>{let i=0;while(i<ps.length-1&&y>=ps[i+1].offsetTop)i++;const p=ps[i];return[i,cl((y-p.offsetTop)/p.offsetHeight)]};
 const m=Metal($('mc'),{tick(s,t,a){const y=scrollY-st.offsetTop,[i,f]=at(y),j=Math.min(ps.length-1,i+1),k=i==j?0:cl((f-.46)/.54);
- const mob=innerWidth<=820,as=a.as();if(!poke&&(a.near()||t>4.5||y>30)){poke=true;st.classList.add('aw')}wake+=((poke?1:0)-wake)*.045;if(calm)wake=1;
+ const mob=innerWidth<=820,as=a.as();const cov=document.querySelector('.sp')||document.documentElement.classList.contains('spl');if(cov)t9=t;if(!poke&&!cov&&(a.near()||t-t9>3.6||y>30)){poke=true;st.classList.add('aw')}wake+=((poke?1:0)-wake)*.045;if(calm)wake=1;
  if(i==0&&k<=0){s.a=0;s.b=1;s.k=io(cl((wake-.12)/.8))}else if(i==0){s.a=1;s.b=sp[1];s.k=io(k)}else{s.a=sp[i];s.b=sp[j];s.k=io(k)}
  s.w=io(cl(wake*1.5));s.d=io(cl((wake-.45)*2));for(let c=0;c<3;c++)s.c[c]=cs[i][c]+(cs[j][c]-cs[i][c])*io(k);
  const zz=n=>n==4||n==5?1.12:n==2||n==3?.86:1,za=i==0?1:zz(sp[i]),zb=zz(sp[j]),z=za+(zb-za)*io(k);
