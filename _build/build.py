@@ -1,6 +1,6 @@
 # Builds every Oravond page from one shell. Run: python3 _build/build.py
 import re,os
-B=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(B);V='3'
+B=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(B);V='4'
 rd=lambda p:open(os.path.join(B,'src',p)).read()
 LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="31.5" cy="8.5" r="4.5"/></svg>'
 ICON='''<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23131415'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='31' cy='9' r='4' fill='%23ffd43a'/%3E%3C/svg%3E">'''
