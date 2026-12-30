@@ -1,0 +1,37 @@
+/* one look for every page: paper, ink, blue, yellow dot */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#eceeeb;--ink:#131415;--mut:#5a5f5c;--line:rgba(19,20,21,.2);--a:#2136d4;--disp:Archivo,Arial,sans-serif;--ui:Archivo,Arial,sans-serif}
+body,body.wk{background:var(--bg)!important;color:var(--ink)}
+body::before,body::after{display:none!important}
+h1,h2,h3,.wk-h1,.cs-next span{font-family:Archivo,Arial,sans-serif!important;font-weight:800!important;font-stretch:108%;letter-spacing:-.035em!important;text-transform:none!important;line-height:1!important}
+h1 span,h1 i,h1 em{font-family:Gloock,Georgia,serif!important;font-weight:400;font-style:normal;letter-spacing:-.02em;color:var(--ink)!important}
+.nav,.nav.solid{background:var(--bg)!important;color:var(--ink);border-color:var(--line)!important;backdrop-filter:none!important}
+.brand svg circle:last-child{fill:#2136d4}
+.brand{font-weight:700!important}
+.m-nav{background:var(--a)!important;color:#fff}.m-nav a{color:#fff!important;font-family:Gloock,Georgia,serif!important;text-transform:none!important}
+.wk-h1{font-size:clamp(44px,6.4vw,100px)!important}
+.wk-lead,.cs-block p,.cs-list li,.wcard-copy p,.pcard p,.wk-cta p{color:#33383a!important}
+.wk-filter button{border-radius:8px;border:1.5px solid var(--ink);font-weight:650;min-height:44px}
+.wk-filter button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+.wcard,.pcard{background:#fff!important;border:0!important;border-radius:12px!important}
+.wcard-copy h2,.pcard h3{font-size:clamp(30px,3.6vw,54px)!important}.pcard h3{font-size:clamp(26px,2.6vw,38px)!important}
+.wtag,.wtag.prod,.tag{color:#33383a!important;border-color:var(--line)!important;letter-spacing:0!important;text-transform:none!important;font-size:14px!important;font-weight:600!important}
+.wk-sub{font-size:clamp(26px,2.6vw,38px)!important;color:var(--ink)!important;border-color:var(--ink)!important}
+.pcard-vis{background:var(--a)!important;border:0!important}.pv-cap em,.pv-sawt b{color:#ffd43a!important}
+.pill{border-radius:8px!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important;font-weight:650!important}
+.pill.solid,.nav .pill{background:var(--ink)!important;color:#fff!important}.pill:hover{background:var(--a)!important;border-color:var(--a)!important;color:#fff!important}
+.menu-btn{border-radius:8px!important;border:1.5px solid var(--ink)!important;color:var(--ink)!important}
+.cs-meta div{background:#fff!important}.cs-meta dt{letter-spacing:0!important;text-transform:none!important;font-size:14px!important}
+.cs-next small{letter-spacing:0!important;text-transform:none!important;font-size:15px!important}
+.cs-next span{font-size:clamp(34px,5vw,76px)!important}
+.wk-cta{max-width:none!important;background:var(--a);color:#fff;border:0!important}.wk-cta h2{font-size:clamp(38px,6vw,92px)!important;color:#fff}.wk-cta p{color:#fff!important}
+.wk-cta .pill{border-color:#fff!important;color:#fff!important}.wk-cta .pill.solid{background:#ffd43a!important;border-color:#ffd43a!important;color:#131415!important}
+.wbar2{background:#e2e5e1!important;color:#33383a!important;border-color:var(--line)!important}.wbar2 i{background:#aab0ab!important}
+.foot{color:var(--ink)!important}
+.adg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.adg figure{margin:0}.adg video{display:block;width:100%;aspect-ratio:9/16;background:#131415;border-radius:14px;object-fit:cover}
+.adg figcaption{padding-top:10px;font-size:15px;line-height:1.35}.adg b{display:block;font-size:18px;letter-spacing:-.02em}
+@media(max-width:860px){.adg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(clamp(18px,4vw,48px)*-1);padding-bottom:8px}.adg figure{flex:0 0 64%;scroll-snap-align:start}}
+
+.hello h1 b{font-family:Gloock,Georgia,serif;font-weight:400;color:var(--ink)!important;letter-spacing:-.02em}.kpi strong,.empty b{font-weight:800!important;text-transform:none!important;letter-spacing:-.02em}

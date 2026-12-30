@@ -46,3 +46,8 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:clamp(50px,9vh,90px);
 .crumb{font-size:15px;margin-bottom:20px}.crumb a{padding:8px 0}
 @media(max-width:820px){header nav a:not(.btn){display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:26px;padding-top:10px}.hero p{margin:16px 0 20px}.two,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:0}.steps li{padding:16px 0}.vis{max-height:none;aspect-ratio:1/.95}.vis.tall{aspect-ratio:1/1.25}.doc{min-height:210px;padding:13px}.doc span{left:13px;right:13px;font-size:12px;white-space:nowrap}.acts .btn{padding:0 17px}footer span:last-child{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.adg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.adg figure{margin:0}.adg video{display:block;width:100%;aspect-ratio:9/16;background:#131415;border-radius:14px;object-fit:cover}
+.adg figcaption{padding-top:10px;font-size:15px;line-height:1.35}.adg b{display:block;font-size:18px;letter-spacing:-.02em}
+@media(max-width:820px){.adg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--g)*-1);padding-bottom:8px}.adg figure{flex:0 0 64%;scroll-snap-align:start}}
