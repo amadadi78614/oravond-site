@@ -1,41 +1,17 @@
-/* Oravond home: wipe Sam's shop to life, words that light up, the signature, the ring of screens */
-{const {calm,cl,$,q}=Ora,D=document.documentElement;
-const tone=()=>Ora.tone();
-// ---- opening
-const hero=$('hero'),cv=$('hc');
-(()=>{if(!window.Art)return;const mk=()=>{const c=document.createElement('canvas');return{c,x:c.getContext('2d'),A:null}};const a=mk(),b=mk();a.A=Art(a.x);b.A=Art(b.x);
-let W=0,H=0,r=1,tr=[1,0,0],mob=false;
-const paint=(o,t,live)=>{o.x.setTransform(r*tr[0],0,0,r*tr[0],r*tr[1],r*tr[2]);o.A[live?'live':'dull'](t)};
-let R=null;const size=()=>{const s=$('hs');W=s.clientWidth;H=s.clientHeight;mob=W<=820;r=Math.min(mob?1.5:1.25,devicePixelRatio||1);for(const o of[a,b]){o.c.width=Math.round(W*r);o.c.height=Math.round(H*r)}
- const k=mob?Math.min(W/1080*1.13,H*.43/790):Math.min(H*.68/790,W*.37/790),gy=mob?H-94:H*.9;tr=[k,(mob?W*.5:W*.755)-540*k,gy-1340*k];if(R)R.size();paint(a,1,false);paint(b,1,true)};
-const make=()=>{if(!window.THREE)return null;const T=THREE;let g;try{g=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'low-power'})}catch(e){return null}g.outputEncoding=T.LinearEncoding;g.autoClear=false;
- const tx=c=>{const t=new T.CanvasTexture(c);t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;return t};const ta=tx(a.c),tb=tx(b.c);
- const rt=()=>new T.WebGLRenderTarget(256,256,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false,stencilBuffer:false});let p=rt(),n=rt();
- const cam=new T.OrthographicCamera(-1,1,1,-1,0,1),geo=new T.PlaneGeometry(2,2),vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
- const um={p:{value:null},a:{value:new T.Vector2(-9,-9)},b:{value:new T.Vector2(-9,-9)},s:{value:1},r:{value:.12},f:{value:.985}},
- fm=`precision highp float;varying vec2 v;uniform sampler2D p;uniform vec2 a,b;uniform float s,r,f;void main(){vec2 q=v;q+=(texture2D(p,v+vec2(.004,0.)).r-texture2D(p,v-vec2(.004,0.)).r)*vec2(-.004,0.);float o=(texture2D(p,q).r*2.+texture2D(p,q+vec2(.004,0.)).r+texture2D(p,q-vec2(.004,0.)).r+texture2D(p,q+vec2(0.,.004)).r+texture2D(p,q-vec2(0.,.004)).r)/6.;o=o*f-.0025;vec2 A=vec2(a.x*s,a.y),B=vec2(b.x*s,b.y),V=vec2(v.x*s,v.y),d=B-A;float h=clamp(dot(V-A,d)/max(dot(d,d),1e-6),0.,1.);float e=length(V-A-d*h);o=max(o,smoothstep(r,r*.35,e));gl_FragColor=vec4(vec3(clamp(o,0.,1.)),1.);}`,
- u={a:{value:ta},b:{value:tb},m:{value:null},t:{value:0},s:{value:1},c:{value:new T.Vector2(.5,.4)},k:{value:0}},
- ff=`precision highp float;varying vec2 v;uniform sampler2D a,b,m;uniform float t,s,k;uniform vec2 c;
- float w(vec2 p){return sin(p.x*9.+t*1.1)*.5+sin(p.y*11.-t*.9+p.x*4.)*.5;}
- void main(){vec2 q=vec2(v.x*s,v.y);float n=w(q)*.5+w(q*2.3+3.)*.25;float o=texture2D(m,v).r+n*.16;float d=length(q-vec2(c.x*s,c.y));float fl=k*2.6-d+n*.09;float g=max(o-.42,fl*3.);
- float i=smoothstep(0.,.02,g),e=smoothstep(-.12,-.1,g)*(1.-i);vec3 z=mix(texture2D(a,v).rgb,texture2D(b,v).rgb,i);z=mix(z,vec3(.129,.212,.831),e);gl_FragColor=vec4(z,1.);}`;
- const s1=new T.Scene,s2=new T.Scene;s1.add(new T.Mesh(geo,new T.ShaderMaterial({uniforms:um,vertexShader:vs,fragmentShader:fm,depthTest:false})));s2.add(new T.Mesh(geo,new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:ff,depthTest:false})));
- return{um,u,ta,tb,size(){g.setPixelRatio(r);g.setSize(W,H,false);um.s.value=u.s.value=W/H;u.c.value.set((tr[1]+540*tr[0])/W,1-(tr[2]+980*tr[0])/H);ta.image=a.c;tb.image=b.c;ta.dispose();tb.dispose();ta.needsUpdate=tb.needsUpdate=true},
- step(A,B,t,k){um.p.value=p.texture;um.a.value.copy(A);um.b.value.copy(B);g.setRenderTarget(n);g.render(s1,cam);g.setRenderTarget(null);[p,n]=[n,p];u.m.value=p.texture;u.t.value=t;u.k.value=k;g.render(s2,cam)},V:T.Vector2}};
-let vis=true,raf=0,t0=performance.now(),fr=0,user=0,A,B,pt=null,fl=0;
-const flat=()=>{const x=cv.getContext('2d');cv.width=b.c.width;cv.height=b.c.height;x.drawImage(b.c,0,0)};
-document.fonts.load('800 40px Archivo').then(()=>{size();if(calm){flat();return}R=make();if(!R){flat();return}A=new R.V(.7,.5);B=new R.V(.7,.5);R.size();loop()});
-const mv=e=>{const b=$('hs').getBoundingClientRect(),c=e.touches?e.touches[0]:e;pt=[(c.clientX-b.left)/W,1-(c.clientY-b.top)/H];user=performance.now()};addEventListener('pointermove',mv,{passive:true});addEventListener('touchmove',mv,{passive:true});addEventListener('touchstart',mv,{passive:true});
-const loop=()=>{raf=0;if(!vis||document.hidden)return;const n=performance.now(),t=(n-t0)/1000;const bb=hero.getBoundingClientRect(),run=bb.height-innerHeight,k=cl(-bb.top/run/.8);fl=k;
- A.copy(B);if(pt&&n-user<1600){B.set(B.x+(pt[0]-B.x)*.35,B.y+(pt[1]-B.y)*.35)}else{const c=R.u.c.value,s=t*1.15;B.set(B.x+(c.x+Math.cos(s)*(mob?.34:.17)-B.x)*.07,B.y+(c.y+Math.sin(s*1.7)*(mob?.13:.24)-B.y)*.07)}
- R.um.r.value=mob?.085:.15;fr++;if(fr%2==0){paint(b,t,true);R.tb.needsUpdate=true}if(fr%6==0&&k<.9){paint(a,t,false);R.ta.needsUpdate=true}
- R.step(A,B,t,k*k);hero.classList.toggle('aw',k>.42);raf=requestAnimationFrame(loop)};
-new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&R&&!raf)loop()}).observe(hero);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&R&&!raf)loop()});
-let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth==lw&&innerWidth<821)return;lw=innerWidth;size()})})();
-// ---- words light up, then the signature writes itself
+/* Oravond home: the metal, words that light up, the signature, the ring of screens */
+{const {calm,cl,$,q}=Ora;const tone=()=>Ora.tone();
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),io=k=>k*k*(3-2*k);
+{const st=$('stage'),ps=q('.pn',st),cs=ps.map(p=>hex(p.dataset.bg)),sp=ps.map(p=>+p.dataset.s);let wake=0,poke=false,t9=0;
+const at=y=>{let i=0;while(i<ps.length-1&&y>=ps[i+1].offsetTop)i++;const p=ps[i];return[i,cl((y-p.offsetTop)/p.offsetHeight)]};
+const m=Metal($('mc'),{tick(s,t,a){const y=scrollY-st.offsetTop,[i,f]=at(y),j=Math.min(ps.length-1,i+1),k=i==j?0:cl((f-.46)/.54);
+ const mob=innerWidth<=820,as=a.as();if(!poke&&(a.near()||t>4.5||y>30)){poke=true;st.classList.add('aw')}wake+=((poke?1:0)-wake)*.045;if(calm)wake=1;
+ if(i==0&&k<=0){s.a=0;s.b=1;s.k=io(cl((wake-.12)/.8))}else if(i==0){s.a=1;s.b=sp[1];s.k=io(k)}else{s.a=sp[i];s.b=sp[j];s.k=io(k)}
+ s.w=io(cl(wake*1.5));s.d=io(cl((wake-.45)*2));for(let c=0;c<3;c++)s.c[c]=cs[i][c]+(cs[j][c]-cs[i][c])*io(k);
+ const zz=n=>n==4||n==5?1.12:n==2||n==3?.86:1,za=i==0?1:zz(sp[i]),zb=zz(sp[j]),z=za+(zb-za)*io(k);
+ if(mob){s.z=z*Math.min(.80,as*1.93/1.72);s.x=0;s.y=-.46}else{s.z=z*Math.min(1.14,as*.62);s.x=as*1.935*.45;s.y=-.02}
+ ps.forEach((p,n)=>{const e=n==i?1-cl((f-.42)/.24):n==i+1?cl((k-.86)/.14):0;const x=p._e||(p._e=p.querySelector('.pt'));if(x._o!==e){x._o=e;x.style.opacity=e;x.style.transform=`translateY(${n==i?-(1-e)*60:(1-e)*60}px)`;x.style.visibility=e<.02?'hidden':'visible'}})}});
+if(!m)st.classList.add('nogl')}
 const say=$('say');{const p=say.querySelector('p');p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const ws=q('span',p),sg=$('sg');Ora.sc.push(()=>{const b=say.getBoundingClientRect(),v=innerHeight;if(b.top>v||b.bottom<0)return;const k=calm?1:cl(-b.top/(b.height-v));const n=Math.round(cl(k/.55)*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n));const s=calm?1:cl((k-.55)/.36);sg.style.strokeDashoffset=1500*(1-s);sg.style.fillOpacity=cl((s-.8)*5);say.classList.toggle('sig',!calm&&k>.55)})}
-// ---- service panels stack; the one underneath sinks back
-{const ps=q('.pn');Ora.sc.push(()=>{if(calm)return;ps.forEach((p,i)=>{const n=ps[i+1];if(!n)return;const k=cl(1-n.getBoundingClientRect().top/innerHeight);p.firstElementChild.style.transform=k?`scale(${1-k*.08}) translateY(${-k*4}vh)`:'';p.firstElementChild.style.opacity=1-k*.55})})}
 // ---- live work: screens on a ring
 const P=[['Lowveld Padel','A league platform with live standings, player ratings, drafts, registration and a shop. It ran 3 leagues in 2026.','lowveld','lowveld-padel','www.lowveldpadel.co.za','#0b1030','#fff','#d9f23b','#0b1030'],['S Packery Inc.','An animated site for an audit and tax firm, with a get-a-quote flow that captures leads.','packery','s-packery','www.packery.co.za','#dfeaf6','#15203c','#15203c','#fff'],['Valencia Islamic School','The school day as a 3D pop-up storybook, with admissions enquiries and worksheets for parents.','valencia','valencia-islamic-school','vischool.co.za','#0b5e43','#fff','#ffc22e','#12302a'],['Kitchen Scrolls','Our own product. Family recipes, credited to the cook who wrote them.','kitchen','kitchen-scrolls','kitchenscrolls.com','#0a2b1f','#fbf3df','#f0b13a','#0a2b1f']];
 
