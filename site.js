@@ -13,6 +13,7 @@ let came=false;try{came=sessionStorage.getItem('ow')=='1';sessionStorage.removeI
 if(came&&!calm){w.classList.add('cv');requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('go');w.classList.remove('cv')}))}
 addEventListener('pageshow',e=>{if(e.persisted)w.className='wipe'});
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||calm||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target||!/^https?:/.test(a.href))return;const u=new URL(a.href);if(u.origin!=location.origin||u.pathname==location.pathname)return;e.preventDefault();w.style.setProperty('--wx',(e.clientX||innerWidth/2)+'px');w.style.setProperty('--wy',(e.clientY||innerHeight/2)+'px');w.classList.add('go');w.offsetWidth;w.classList.add('cv');try{sessionStorage.setItem('ow','1')}catch(x){}setTimeout(()=>location.href=a.href,600);setTimeout(()=>w.className='wipe',4000)});
+let lenis=null;
 // the logo splash: a drop lands, bursts, and pulls itself together into the ring
 const splash=O.splash=()=>{if(calm||document.querySelector('.sp')){D.classList.remove('spl');return}
  const e=document.createElement('div');e.className='sp';e.setAttribute('aria-hidden','true');e.innerHTML='<canvas></canvas><svg><circle r="0" fill="#ffd43a"/></svg><p>'+[...'oravond'].map(c=>`<span>${c}</span>`).join('')+'</p>';document.body.append(e);D.classList.remove('spl');
